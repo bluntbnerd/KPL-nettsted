@@ -11,16 +11,222 @@
 <body>
 <main>
 <h1>Oppgaver – Tekniske flytskjemaer</h1>
-<p class="ingress">Oppgavene går fra enkle til mer krevende. Start med nivå 1.</p>
+<p class="ingress">Oppgavene går fra enkle til mer krevende. Start med nivå 1. Prøv selv før du åpner fasiten.</p>
 
 <h2>Nivå 1 – Grunnleggende</h2>
-<p class="kommer">Kommer.</p>
+
+<h3>Oppgave 1.1 – Tre skjemaer</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<ol type="a">
+  <li>Forklar med én setning hva et blokkskjema, et prosessflytskjema og et teknisk flytskjema (P&amp;ID) viser.</li>
+  <li>Hvilket skjema bruker du når
+    <ol type="i">
+      <li>en ny operatør skal få oversikt over hele anlegget?</li>
+      <li>du skal regne ut hvor mye varme en kjøler fjerner?</li>
+      <li>du skal finne ventilene som må stenges før vedlikehold på en pumpe?</li>
+    </ol>
+  </li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>Blokkskjemaet viser trinnene i prosessen og strømmene mellom dem. Prosessflytskjemaet viser hovedutstyret, de viktigste strømmene med driftsdata og den viktigste reguleringen. P&amp;ID-en viser alt utstyr, alle rør, ventiler og instrumenter, tegnet med faste symboler.</li>
+    <li>i: blokkskjemaet. ii: prosessflytskjemaet, fordi strømtabellen har mengde og temperatur. iii: P&amp;ID-en.</li>
+  </ol>
+</details>
+
+<h3>Oppgave 1.2 – Symboler</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Tegn symbolet og skriv hva som kjennetegner det.</p>
+<ol type="a">
+  <li>Sentrifugalpumpe</li>
+  <li>Varmeveksler</li>
+  <li>Reguleringsventil</li>
+  <li>Tilbakeslagsventil</li>
+  <li>Kolonne med fyllmasse</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>En sirkel. Innløpet går inn mot midten fra siden, og utløpet går ut på toppen. Ofte med føtter under. I noen skjemaer, for eksempel i pumperommet, er pumpa en sirkel med en trekant inni.</li>
+    <li>En sirkel med en sikksakklinje gjennom.</li>
+    <li>En sløyfe (to trekanter som møtes i spissen) med en stang og en halvsirkel på toppen. Halvsirkelen er drivverket (aktuatoren).</li>
+    <li>En sløyfe der den ene trekanten er svart. En pil kan vise hvilken vei væsken kan gå.</li>
+    <li>En høy, avrundet kolonne med et kryss i midten.</li>
+  </ol>
+  <p>Se <a href="symboler-for-utstyr.html">Symboler for utstyr</a> og <a href="ror-og-ventiler.html">Rør og ventiler</a>.</p>
+</details>
+
+<h3>Oppgave 1.3 – Les tagnumrene</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Forklar hva hvert tagnummer fra pumperommet forteller.</p>
+<ol type="a">
+  <li>P-12003</li>
+  <li>LT 12075</li>
+  <li>PI 12066</li>
+  <li>LCV-12032</li>
+  <li>W-12133-80-16</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>Pumpe 3. P betyr pumpe.</li>
+    <li>Nivågiver: L = nivå, T = giver. 12075 er instrumentets nummer.</li>
+    <li>Trykkindikator: P = trykk, I = viser.</li>
+    <li>Reguleringsventil for nivå: L = nivå, C = regulering, V = ventil.</li>
+    <li>Et rør: W = vann, 12133 = rørets nummer, 80 = dimensjonen (DN80), 16 = trykklassen (PN16).</li>
+  </ol>
+</details>
+
+<h3>Oppgave 1.4 – Regulering, alarm og forrigling</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<ol type="a">
+  <li>Forklar forskjellen på regulering, alarm og forrigling.</li>
+  <li>Hva betyr ESD og PSD i forriglingsmatrisen for pumperommet?</li>
+  <li>Hva betyr FO og FC ved en reguleringsventil?</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>Reguleringen holder prosessen der den skal være hver dag. En alarm varsler operatøren når noe er unormalt, slik at operatøren kan gripe inn. En forrigling griper inn av seg selv, for eksempel ved å stoppe en pumpe, når noe er farlig.</li>
+    <li>ESD er nødavstengning. I pumperommet stopper ESD 2 alle pumpene ved nødstopp. PSD er prosessavstengning. PSD 3.1, 3.2 og 3.3 stopper hver sin pumpe.</li>
+    <li>FO (<em>fail open</em>): Ventilen går helt åpen hvis den mister trykkluft eller signal. FC (<em>fail closed</em>): Ventilen stenger helt.</li>
+  </ol>
+</details>
 
 <h2>Nivå 2 – Bruke kunnskapen</h2>
-<p class="kommer">Kommer.</p>
+
+<h3>Oppgave 2.1 – Tegn et blokkskjema: renseanlegget</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Et renseanlegg renser avløpsvann fra en by. Først går vannet gjennom en rist som fjerner store ting, som går ut som avfall. Så går det gjennom et sandfang der sand synker til bunns og tas ut. I forsedimenteringen synker slam til bunns og tas ut. I den biologiske rensingen blåses luft inn, og bakterier bryter ned det som er løst i vannet. I ettersedimenteringen synker bakteriene til bunns som slam. En del av dette slammet sendes tilbake til den biologiske rensingen, og resten tas ut. Det rensede vannet slippes ut.</p>
+<p>Tegn et blokkskjema for renseanlegget.</p>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <p><strong>Rist → Sandfang → Forsedimentering → Biologisk rensing → Ettersedimentering</strong></p>
+  <ul>
+    <li>Inn til venstre: avløpsvann. Ut til høyre: renset vann.</li>
+    <li>Ut nedover: ristgods (avfall) fra rista, sand fra sandfanget, slam fra forsedimenteringen og overskuddsslam fra ettersedimenteringen.</li>
+    <li>Inn ovenfra: luft til den biologiske rensingen.</li>
+    <li>Resirkulering: en pil bakover under boksene, fra ettersedimenteringen til den biologiske rensingen, med slam.</li>
+  </ul>
+  <p>Skjemaet er forenklet. Det er greit om boksene dine heter litt annerledes, så lenge rekkefølgen og strømmene stemmer.</p>
+</details>
+
+<h3>Oppgave 2.2 – Regn med strømtabellen</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Bruk strømtabellen for kjøleanlegget på siden <a href="hva-kan-du-na-prosessflytskjema.html">Hva kan du nå?</a> for Prosessflytskjema. Pumpa gir 10 000 kg/h produkt, og kjøleren bruker 50 000 kg/h sjøvann.</p>
+<ol type="a">
+  <li>Hvor mye produkt kommer inn i lagertanken i løpet av et skift på 8 timer?</li>
+  <li>Hvor mange tonn sjøvann går gjennom kjøleren i løpet av et døgn?</li>
+  <li>Hvor mange grader blir produktet kjølt ned, og hvor mange grader blir sjøvannet varmet opp?</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>\( 10\,000 \text{ kg/h} \cdot 8 \text{ h} = 80\,000 \text{ kg} \), altså 80 tonn.</li>
+    <li>\( 50\,000 \text{ kg/h} \cdot 24 \text{ h} = 1\,200\,000 \text{ kg} \), altså 1200 tonn.</li>
+    <li>Produktet kjøles fra 80 °C til 30 °C, altså 50 grader. Sjøvannet varmes fra 8 °C til 18 °C, altså 10 grader.</li>
+  </ol>
+</details>
+
+<h3>Oppgave 2.3 – Feilsøk med forriglingsmatrisen</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Bruk forriglingsmatrisen for pumperommet på siden <a href="les-en-forriglingsmatrise.html">Les en forriglingsmatrise</a>.</p>
+<ol type="a">
+  <li>Pumpe 2 og 3 har stoppet, men pumpe 1 går. Hvilken årsak i matrisen passer?</li>
+  <li>Alle tre pumpene har stoppet. Hvilke årsaker kan det være? Hvordan finner du ut hvilken?</li>
+  <li>Bare pumpe 1 har stoppet. Hvilke årsaker kan det være?</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>LZ 12076 HH, høyt-høyt nivå i tank 1. Den stopper pumpe 2 og 3, men ikke pumpe 1. (Det kan også være at to strømningsvakter, FZ 12072 og FZ 12073, har slått inn samtidig, men det er mindre sannsynlig.)</li>
+    <li>LZ 12081 HH (høyt-høyt nivå i tank 2) eller nødstopp (ESD 2). Sjekk nivået i tank 2 og om en nødstoppknapp er trykket inn. Styresystemet viser hvilken forrigling som slo inn.</li>
+    <li>FZ 12071 LL, for lite vann inn til pumpe 1. Sjekk ventilen på sugesiden og nivået i tank 3. Pumpe 1 kan også stoppe av vanlig styring, fordi den starter og stopper etter nivået i tank 2.</li>
+  </ol>
+</details>
+
+<h3>Oppgave 2.4 – Lag en forriglingsmatrise: lutdosering</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>I et vannverk tilsettes lut for å justere pH i vannet. Doseringspumpa P-201 pumper lut fra luttanken T-200. Anlegget har disse forriglingene og alarmene:</p>
+<ul>
+  <li>Nivåbryteren LZ 202 melder lavt-lavt nivå (LL) i luttanken. Da stopper P-201.</li>
+  <li>Nivåalarmen LA 203 melder lavt nivå (L) i luttanken. Da kommer det en alarm, slik at operatøren kan bestille mer lut.</li>
+  <li>pH-alarmen AA 204 melder høy pH (H) i vannet etter doseringen. Da kommer det en alarm.</li>
+  <li>pH-bryteren AZ 205 melder høyt-høyt pH (HH). Da stopper P-201, og det kommer en alarm.</li>
+  <li>Nødstopp stopper P-201.</li>
+</ul>
+<p>Lag forriglingsmatrisen med årsakene i radene og virkningene «P-201 stopper» og «Alarm i kontrollrommet» i kolonnene.</p>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <table>
+    <thead><tr><th>Årsak</th><th>P-201 stopper</th><th>Alarm i kontrollrommet</th></tr></thead>
+    <tbody>
+      <tr><td>LZ 202 LL (lavt-lavt nivå i luttanken)</td><td>X</td><td></td></tr>
+      <tr><td>LA 203 L (lavt nivå i luttanken)</td><td></td><td>X</td></tr>
+      <tr><td>AA 204 H (høy pH)</td><td></td><td>X</td></tr>
+      <tr><td>AZ 205 HH (høyt-høyt pH)</td><td>X</td><td>X</td></tr>
+      <tr><td>Nødstopp</td><td>X</td><td></td></tr>
+    </tbody>
+  </table>
+  <p>A står for analyse, her pH-måling.</p>
+</details>
 
 <h2>Nivå 3 – Sette sammen og vurdere</h2>
-<p class="kommer">Kommer.</p>
+
+<h3>Oppgave 3.1 – Fra beskrivelse til skjemaer</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Et anlegg varmer opp vann til en vaskeprosess. Vann pumpes fra tanken T-300 med pumpa P-301 gjennom varmeveksleren E-302, der det varmes opp med damp, og videre til vaskemaskinen. En temperaturregulator måler temperaturen etter varmeveksleren og styrer dampventilen. Blir vannet for varmt (HH), stenger en forrigling dampen, og det kommer en alarm. Blir nivået i T-300 lavt-lavt (LL), stopper pumpa.</p>
+<ol type="a">
+  <li>Tegn et blokkskjema for anlegget.</li>
+  <li>Tegn et forenklet prosessflytskjema med symboler og tagnummer for utstyret, og vis temperaturreguleringen.</li>
+  <li>Lag en forriglingsmatrise for anlegget.</li>
+  <li>Hvilken feilstilling bør dampventilen ha? Begrunn svaret.</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>Lagring → Pumping → Oppvarming → Vasking. Damp inn ovenfra til oppvarmingen, og kondensat ut nedover.</li>
+    <li>Tanken T-300, pumpa P-301 (sentrifugalpumpe), varmeveksleren E-302 og en pil videre til vaskemaskinen. Damp inn til varmeveksleren gjennom en reguleringsventil, for eksempel TCV-303. En temperaturgiver etter varmeveksleren og en regulator (TIC) med stiplet signal til ventilen.</li>
+    <li>Årsaker: temperatur HH etter varmeveksleren og nivå LL i T-300. Virkninger: «Dampventilen stenger», «P-301 stopper» og «Alarm». Temperatur HH har kryss under «Dampventilen stenger» og «Alarm». Nivå LL har kryss under «P-301 stopper».</li>
+    <li>FC (<em>fail closed</em>). Mister ventilen trykkluft eller signal, stenger den, og dampen blir borte. Da kan ikke vannet bli for varmt. Det er tryggere at vannet blir for kaldt enn for varmt.</li>
+  </ol>
+</details>
+
+<h3>Oppgave 3.2 – Vurder feilstillingen</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Velg FO eller FC for hver reguleringsventil, og begrunn valget.</p>
+<ol type="a">
+  <li>Kjølevann til en reaktor der reaksjonen gir mye varme</li>
+  <li>Damp til en varmeveksler som varmer opp et produkt</li>
+  <li>Tilførsel til en tank som kan renne over</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>FO. Svikter ventilen, går den åpen og gir full kjøling. Da kan ikke reaksjonen løpe løpsk fordi kjølingen forsvinner.</li>
+    <li>FC. Svikter ventilen, stenger den, og produktet blir ikke for varmt.</li>
+    <li>FC. Svikter ventilen, stenger den, og tanken kan ikke renne over.</li>
+  </ol>
+  <p>Det trygge valget avhenger av hva som er farligst når ventilen svikter. I pumperommet er LCV-12032 likevel FO. Det kan gå fordi tank 1 har en egen forrigling ved høyt-høyt nivå og et overløp i toppen.</p>
+</details>
+
+<h3>Oppgave 3.3 – Hvor godt er tank 1 sikret?</h3>
+<div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT2</div>
+<p>Bruk P&amp;ID-utsnittet på siden <a href="fra-prosessflytskjema-til-pid.html">Fra prosessflytskjema til P&amp;ID</a> og siden <a href="hva-er-en-forrigling.html">Hva er en forrigling?</a>.</p>
+<ol type="a">
+  <li>List opp alle lagene som skal hindre at tank 1 renner over, og forklar hva hvert lag gjør.</li>
+  <li>Nivågiveren LT 12075 går i stykker og viser hele tiden 20 %. Forklar steg for steg hva som skjer.</li>
+  <li>Vurder: Er tank 1 godt nok sikret mot overfylling? Hva er det viktigste for at sikringen skal virke?</li>
+</ol>
+<details class="fasit">
+  <summary>Fasit</summary>
+  <ol type="a">
+    <li>1) Reguleringen: LIC holder nivået ved å styre LCV-12032. 2) Alarmen: LA 12077 varsler kontrollrommet ved høyt nivå (H). 3) Forriglingen: LZ 12076 stopper pumpe 2 og 3 ved høyt-høyt nivå (HH). 4) Overløpet i toppen leder vannet til tank 2.</li>
+    <li>Regulatoren tror nivået er for lavt og åpner LCV-12032 mer. Tanken fylles. LA 12077 gir alarm ved H. Gjør ikke operatøren noe, stopper LZ 12076 pumpe 2 og 3 ved HH. Svikter også den, renner vannet over til tank 2.</li>
+    <li>Tanken har flere lag som er uavhengige av hverandre: Forriglingen har sin egen bryter og bruker ikke LT 12075, og overløpet virker uten strøm og signal. Det viktigste er at lagene virker når det trengs. Forriglingene må testes jevnlig, alarmer må ikke overses, og overløpet må ikke være tett. En forrigling må aldri kobles ut uten tillatelse.</li>
+  </ol>
+</details>
 
 <p><a href="index.html">← Tilbake til temaet</a></p>
 </main>

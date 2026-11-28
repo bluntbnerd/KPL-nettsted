@@ -32,8 +32,8 @@
 
 <h2>Slik leser du et prosessbilde</h2>
 <ul>
-  <li><strong>Utstyr</strong> er tegnet med enkle symboler: tanker, pumper, ventiler og rør. Hvert utstyr har en <strong>tag</strong>, et fast navn med bokstaver og tall som står både på skjermen og på utstyret, for eksempel P-101 for en pumpe.</li>
-  <li><strong>Måleverdier</strong> står i små bokser med tag, tall og enhet, for eksempel LI-101 86 %.</li>
+  <li><strong>Utstyr</strong> er tegnet med enkle symboler: tanker, pumper, ventiler og rør. Hvert utstyr har et <strong>tagnummer</strong>, et fast navn med bokstaver og tall som står både på skjermen og på utstyret, for eksempel P-101 for en pumpe.</li>
+  <li><strong>Måleverdier</strong> står i små bokser med tagnummer, tall og enhet, for eksempel LI-101 86 %.</li>
   <li><strong>Status</strong> vises med fyll eller farge. I figuren er en pumpe som går, fylt mørk. En ventil som er stengt, er tegnet uten fyll.</li>
   <li><strong>Farge betyr noe.</strong> I moderne bilder er bakgrunnen grå og det meste grått. Da springer en alarm i gult eller rødt rett i øynene.</li>
 </ul>
@@ -62,13 +62,13 @@
     <tr><td><strong>LL</strong></td><td>lav-lav</td><td>Nivået er 10 %. Ofte stopper en forrigling pumpa, så den ikke går tørr.</td></tr>
   </tbody>
 </table>
-<p>Grensen står med bokstaver i taggen. Slik leser du bokstavene:</p>
+<p>Grensen står med bokstaver i tagnummeret. Slik leser du bokstavene:</p>
 <ul>
   <li><strong>Første bokstav</strong> sier hva som måles: L = nivå, T = temperatur, P = trykk.</li>
   <li><strong>Bokstavene etter</strong> sier hva instrumentet gjør: I = viser verdien, T = giver, A = alarm.</li>
   <li><strong>H eller L til slutt</strong> betyr høy eller lav.</li>
 </ul>
-<p>LAH betyr altså nivå, alarm, høy. TAL betyr temperatur, alarm, lav. LI-101 er en nivåmåling som vises på skjermen. Legg merke til at L kan bety både nivå og lav, alt etter hvor i taggen den står. Tallene for grensene i tabellen er bare eksempler. De er bestemt for hvert anlegg.</p>
+<p>LAH betyr altså nivå, alarm, høy. TAL betyr temperatur, alarm, lav. LI-101 er en nivåmåling som vises på skjermen. Legg merke til at L kan bety både nivå og lav, alt etter hvor i tagnummeret den står. Tallene for grensene i tabellen er bare eksempler. De er bestemt for hvert anlegg.</p>
 <p>Ikke alt som skjer, er en alarm. At en pumpe starter eller en sekvens er ferdig, blir lagret i hendelsesloggen som en <strong>melding</strong>. En melding krever ikke at du gjør noe.</p>
 
 <h2>Prioritet</h2>
@@ -76,7 +76,7 @@
 <p>Kommer det flere alarmer samtidig, tar du den med høyest prioritet først.</p>
 
 <h2>Alarmlisten og kvittering</h2>
-<p>Alarmlisten viser alle aktive alarmer og alarmer som ikke er kvittert, med tid, tag, beskrivelse og prioritet. En alarm kan være i ulike tilstander:</p>
+<p>Alarmlisten viser alle aktive alarmer og alarmer som ikke er kvittert, med tid, tagnummer, beskrivelse og prioritet. En alarm kan være i ulike tilstander:</p>
 <ul>
   <li><strong>Ny, ikke kvittert:</strong> Alarmen har nettopp kommet. Den blinker, og det er lyd.</li>
   <li><strong>Kvittert, aktiv:</strong> Du har sett alarmen, men måleverdien er fortsatt utenfor grensen.</li>
@@ -182,11 +182,11 @@
     <tr><td>oversiktsbilde</td><td>Prosessbilde som viser hele anlegget med de viktigste måleverdiene.</td><td>overview display</td></tr>
     <tr><td>områdebilde</td><td>Prosessbilde som viser én del av anlegget, for eksempel tankanlegget, med alle tanker, pumper, ventiler og målinger.</td><td>area display</td></tr>
     <tr><td>detaljbilde</td><td>Prosessbilde som viser ett utstyr eller én regulator, ofte med trend og alle innstillinger.</td><td>detail display</td></tr>
-    <tr><td>tag</td><td>Den faste merkingen til en utstyrsdel eller et instrument, med bokstaver og tall, for eksempel P-101. Den står både på skjermen, i skjemaene og på utstyret i anlegget. Kalles også tagnummer.</td><td>tag number</td></tr>
+    <tr><td>tagnummer</td><td>Den faste merkingen til en utstyrsdel eller et instrument, for eksempel en pumpe eller en nivåmåler. Den står både i skjemaet og på utstyret i anlegget.</td><td>tag number</td></tr>
     <tr><td>betjeningsvindu</td><td>Lite vindu som åpnes når du klikker på utstyr i prosessbildet. Der kan du starte, stoppe, velge auto eller manuell og endre settpunkt.</td><td>faceplate</td></tr>
     <tr><td>alarm</td><td>Varsel om at noe i anlegget er unormalt og krever at operatøren gjør noe.</td><td>alarm</td></tr>
     <tr><td>alarmgrense</td><td>Verdien en måling må passere for at alarmen skal komme, for eksempel høy grense på 80 %.</td><td>alarm limit</td></tr>
-    <tr><td>alarmliste</td><td>Liste på skjermen over aktive alarmer og alarmer som ikke er kvittert, med tid, tag, beskrivelse og prioritet.</td><td>alarm list</td></tr>
+    <tr><td>alarmliste</td><td>Liste på skjermen over aktive alarmer og alarmer som ikke er kvittert, med tid, tagnummer, beskrivelse og prioritet.</td><td>alarm list</td></tr>
     <tr><td>prioritet</td><td>Hvor alvorlig en alarm er og hvor fort operatøren må handle, ofte høy, middels eller lav.</td><td>priority</td></tr>
     <tr><td>kvittere</td><td>Å bekrefte at du har sett en alarm. Lyden og blinkingen stopper, men feilen er ikke rettet.</td><td>acknowledge</td></tr>
     <tr><td>melding</td><td>Beskjed i hendelsesloggen om noe som har skjedd, for eksempel at en pumpe startet. Krever ingen handling.</td><td>event</td></tr>
