@@ -27,7 +27,7 @@ KPL.sti("01-hms", [
     { fil: "03-tiltakshierarkiet.html", tittel: "Øv: Tiltakshierarkiet", meny: "Tiltakshierarkiet", status: "utkast" },
     { fil: "03-risikovurdering-lab.html", tittel: "Risikovurdering på skolelaben", meny: "På skolelaben", status: "utkast" }
   ]},
-  { emne: "Personlig verneutstyr", beskrivelse: "Velg riktig vern – og riktig hanske", ikon: "bilder/pabud-verneutstyr.png", sider: [
+  { emne: "Personlig verneutstyr", beskrivelse: "Velg riktig vern – og riktig hanske", ikon: "bilder/pabud-verneutstyr.svg", sider: [
     { fil: "04-verneutstyr.html", tittel: "Personlig verneutstyr", meny: "Verneutstyr", status: "utkast" }
   ]},
   { emne: "Sikkert arbeid på laboratoriet", beskrivelse: "Labregler, avtrekk, gassflasker og god laboratoriepraksis", ikon: "bilder/ikon-lab.svg", sider: [
