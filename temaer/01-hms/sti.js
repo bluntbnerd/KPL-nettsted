@@ -38,9 +38,9 @@ KPL.sti("01-hms", [
     { fil: "05-labsertifikat.html", tittel: "Labsertifikat: er du klar for første lab?", meny: "Labsertifikat", type: "sjekk", status: "utkast" }
   ]},
   { emne: "Brann og eksplosjon", beskrivelse: "Branntrekanten, eksplosjonsgrenser og Ex-soner", ikon: "bilder/ikon-ex.svg", sider: [
-    { fil: "06-prosessanlegg.html", tittel: "Brann og eksplosjon", meny: "Brann og eksplosjon", status: "utkast" },
-    { fil: "06-slokk-brannen.html", tittel: "Øv: Slokk brannen", meny: "Slokk brannen", status: "utkast" },
-    { fil: "06-eksplosjonsomrade.html", tittel: "Øv: Eksplosjonsområdet", meny: "Eksplosjonsområdet", status: "utkast" }
+    { fil: "06-prosessanlegg.html", tittel: "Brann og eksplosjon", meny: "Brann og eksplosjon", status: "ferdig" },
+    { fil: "06-slokk-brannen.html", tittel: "Øv: Slokk brannen", meny: "Slokk brannen", status: "ferdig" },
+    { fil: "06-eksplosjonsomrade.html", tittel: "Øv: Eksplosjonsområdet", meny: "Eksplosjonsområdet", status: "ferdig" }
   ]},
   { emne: "Trykk og løpske reaksjoner", beskrivelse: "Overtrykk, nivåsikring og løpske reaksjoner", ikon: "bilder/ikon-trykk.svg", sider: [
     { fil: "06-trykk.html", tittel: "Trykk og løpske reaksjoner", meny: "Trykk og reaksjoner", status: "utkast" },
@@ -67,7 +67,7 @@ KPL.sti("01-hms", [
     { fil: "08-gronn-kjemi.html", tittel: "Grønn kjemi", meny: "Grønn kjemi", status: "utkast" }
   ]},
   { emne: "Beredskap og avvikshåndtering", beskrivelse: "Nødprosedyrer, førstehjelp og læring av hendelser", ikon: "bilder/ikon-forstehjelp.svg", sider: [
-    { fil: "09-beredskap.html", tittel: "Beredskap og avvikshåndtering", meny: "Beredskap", status: "utkast" }
+    { fil: "09-beredskap.html", tittel: "Beredskap og avvikshåndtering", meny: "Beredskap", status: "ferdig" }
   ]},
   { emne: "Storulykker – hva kan vi lære?", beskrivelse: "Piper Alpha, Bhopal, Texas City og Vest Tank", ikon: "bilder/ikon-storulykke.svg", sider: [
     { fil: "10-storulykker.html", tittel: "Storulykker – hva kan vi lære?", meny: "Storulykker", status: "utkast" }

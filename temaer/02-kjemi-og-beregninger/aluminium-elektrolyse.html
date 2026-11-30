@@ -17,10 +17,21 @@
     .al-knapper button:hover, .al-knapper button:focus-visible { border-color: var(--aksent); outline: none; }
     .al-knapper button[aria-pressed="true"] { border-color: var(--aksent); background: var(--aksent); color: #1c2828; }
     .al-knapper .al-strom { border-color: #d9534f; }
+    .al-overskrift { margin: 0 0 10px; }
     .al-omraade { position: relative; max-width: 600px; }
-    .al-popup { position: absolute; inset: 0; z-index: 5; margin: 0; overflow-y: auto; background: var(--flate); box-shadow: 0 4px 18px rgba(0,0,0,.25); }
-    .al-popup[hidden] { display: none; }
-    .al-popup .al-lukk { float: right; margin: 0 0 6px 10px; }
+    .al-omraade svg { display: block; }
+    .al-stromplass { position: absolute; left: 6px; top: 6px; margin: 0; }
+    .al-stromplass button { margin: 0; font-size: .8rem; padding: 4px 10px; }
+    #al-info { margin: 4px 0 6px; }
+    .al-side .al-knapper { margin-top: 4px; }
+    .al-steg { margin-top: 2px; }
+    .al-steg button:disabled { opacity: .4; cursor: default; }
+    @media (min-width: 1000px) {
+      .al-oppsett { display: flex; gap: 18px; align-items: flex-start; }
+      .al-oppsett .al-omraade { flex: 3 1 0; min-width: 0; }
+      .al-oppsett .al-side { flex: 2 1 0; font-size: .92rem; }
+      .al-oppsett #al-info { margin-top: 0; max-height: 300px; overflow-y: auto; }
+    }
     #al-ioner, #al-statisk { pointer-events: none; }
     .al-kalk label { display: block; margin: 8px 0 2px; font-weight: 600; }
     .al-kalk input[type=range] { width: 100%; max-width: 420px; }
@@ -40,6 +51,8 @@
 <p>Råstoffet er <strong>aluminiumoksid</strong> (Al<sub>2</sub>O<sub>3</sub>), et hvitt pulver. Det smelter først ved over 2000 °C. Derfor løses det i en saltsmelte av <strong>kryolitt</strong> ved ca. 960 °C. Smelten er elektrolytten. Den inneholder aluminiumioner (Al<sup>3+</sup>) og oksidioner (O<sup>2−</sup>).</p>
 
 <figure>
+<figcaption class="al-overskrift"><strong>Forenklet snitt gjennom en elektrolysecelle for aluminium.</strong> Grå kuler er aluminiumioner (Al<sup>3+</sup>), røde kuler er oksidioner (O<sup>2−</sup>), og hvite bobler er CO<sub>2</sub>. Trykk på en del, eller gå fra 1 til 7: råstoffet løses i smelten, aluminium dannes og tappes ut, og oksygenet blir til CO<sub>2</sub> som går ut som avgass.</figcaption>
+<div class="al-oppsett">
 <div class="al-omraade">
 <svg id="al" viewBox="0 0 600 360" width="600" height="360" style="max-width:100%;height:auto" role="group" aria-label="Snitt gjennom en elektrolysecelle for aluminium. Trykk på en av de sju delene for å lese mer." font-family="Segoe UI, Arial, sans-serif">
   <defs>
@@ -47,11 +60,11 @@
   </defs>
   <rect x="0" y="0" width="600" height="360" rx="10" fill="#ffffff"/>
 
-  <!-- 4 Avgass -->
+  <!-- 5 Avgass -->
   <g class="al-del" data-del="avgass" tabindex="0" role="button" aria-label="Avgassrør">
     <path class="al-ramme" d="M460 24 V102 H480 V24" fill="#eef2f2" stroke="#586868" stroke-width="2"/>
     <line x1="470" y1="92" x2="470" y2="30" stroke="#1c2828" stroke-width="2" marker-end="url(#al-pil)"/>
-    <circle cx="450" cy="30" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="450" y="34" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">4</text>
+    <circle cx="450" cy="30" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="450" y="34" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">7</text>
     <text x="470" y="16" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">avgass ut</text>
   </g>
 
@@ -68,7 +81,7 @@
     </g>
     <text x="300" y="352" font-size="12" text-anchor="middle" fill="#586868">katode</text>
     <text id="al-metalltekst" x="300" y="276" font-size="13" font-weight="bold" text-anchor="middle" fill="#1c2828">Flytende aluminium: Al³⁺ + 3 e⁻ → Al</text>
-    <circle cx="70" cy="272" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="70" y="276" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">3</text>
+    <circle cx="70" cy="272" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="70" y="276" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">4</text>
       </g>
 
   <!-- 2 Elektrolytt -->
@@ -84,7 +97,7 @@
     <circle cx="300" cy="122" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="300" y="126" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">2</text>
   </g>
 
-  <!-- 1 Anoder -->
+  <!-- 4 Anoder -->
   <g class="al-del" data-del="anode" tabindex="0" role="button" aria-label="Anoder av karbon">
     <defs><linearGradient id="al-syl" x1="0" x2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="0.35" stop-color="#5a5a5a"/><stop offset="1" stop-color="#111111"/></linearGradient></defs>
     <path class="al-ramme" d="M165 66 V187 A25 5 0 0 0 215 187 V66" fill="url(#al-syl)" stroke="#111111" stroke-width="1"/>
@@ -97,22 +110,22 @@
     </g>
     <text x="190" y="208" font-size="11" text-anchor="middle" fill="#7a4a12" opacity="0.7">anode</text>
     <text x="410" y="208" font-size="11" text-anchor="middle" fill="#7a4a12" opacity="0.7">anode</text>
-    <circle cx="165" cy="120" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="165" y="124" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">1</text>
+    <circle cx="165" cy="120" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="165" y="124" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">6</text>
   </g>
 
-  <!-- 5 Strømkilde -->
+  <!-- 3 Strømkilde -->
   <g class="al-del" data-del="strom" tabindex="0" role="button" aria-label="Likestrøm inn til anodene">
     <rect class="al-ramme" x="236" y="46" width="128" height="16" rx="3" fill="#ffffff" stroke="#d9534f" stroke-width="1.5"/>
     <text x="300" y="58" font-size="11" font-weight="bold" text-anchor="middle" fill="#d9534f">+ likestrøm inn</text>
-    <circle cx="372" cy="54" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="372" y="58" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">5</text>
+    <circle cx="372" cy="54" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="372" y="58" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">3</text>
   </g>
 
-  <!-- 6 Mater: aluminiumoksid inn -->
+  <!-- 1 Mater: aluminiumoksid inn -->
   <g class="al-del" data-del="mater" tabindex="0" role="button" aria-label="Mater som tilsetter aluminiumoksid">
     <path class="al-ramme" d="M100 4 H136 L128 26 H108 Z" fill="#ffffff" stroke="#586868" stroke-width="2"/>
     <rect x="114" y="26" width="8" height="88" fill="#d5dbdb" stroke="#586868" stroke-width="1"/>
     <text x="158" y="16" font-size="11" fill="#1c2828">aluminiumoksid inn</text>
-    <circle cx="144" cy="10" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="144" y="14" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">6</text>
+    <circle cx="144" cy="10" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="144" y="14" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">1</text>
   </g>
 
   <!-- 7 Tapping: aluminium ut -->
@@ -122,7 +135,7 @@
     <rect id="al-ose" x="557" y="256" width="30" height="0" fill="#c9ced6"/>
     <text x="572" y="272" font-size="11" text-anchor="middle" fill="#1c2828">tappeøse</text>
     <text x="572" y="286" font-size="11" text-anchor="middle" fill="#1c2828">Al ut</text>
-    <circle cx="572" cy="198" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="572" y="202" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">7</text>
+    <circle cx="572" cy="198" r="9" fill="#ffffff" stroke="#1c2828" stroke-width="1.5"/><text x="572" y="202" font-size="11" font-weight="bold" text-anchor="middle" fill="#1c2828">5</text>
   </g>
 
   <!-- Statiske piler (vises når bevegelse er slått av i maskinen) -->
@@ -135,22 +148,27 @@
   <!-- Ioner og bobler legges inn her av skriptet -->
   <g id="al-ioner"></g>
 </svg>
-<div class="boks al-popup" id="al-info" role="dialog" aria-label="Forklaring" hidden></div>
+<p class="al-knapper al-stromplass"><button type="button" class="al-strom" id="al-startknapp" aria-pressed="false" aria-label="Strøm på eller av">⚡ På</button></p>
 </div>
+<div class="al-side">
+<div class="boks" id="al-info" aria-live="polite"></div>
 <p class="al-knapper">
-  <button type="button" class="al-strom" id="al-startknapp" aria-pressed="false">⚡ Slå på strømmen</button>
-</p>
-<p class="al-knapper">
-  <button type="button" data-del="anode">1 Anode</button>
+  <button type="button" data-del="mater">1 Råstoff inn</button>
   <button type="button" data-del="bad">2 Elektrolytt</button>
-  <button type="button" data-del="aluminium">3 Aluminium</button>
-  <button type="button" data-del="avgass">4 Avgass</button>
-  <button type="button" data-del="strom">5 Strøm</button>
-  <button type="button" data-del="mater">6 Mater</button>
-  <button type="button" data-del="tapping">7 Tapping</button>
+  <button type="button" data-del="strom">3 Strøm</button>
+  <button type="button" data-del="aluminium">4 Aluminium</button>
+  <button type="button" data-del="tapping">5 Tapping</button>
+  <button type="button" data-del="anode">6 Anode</button>
+  <button type="button" data-del="avgass">7 Avgass</button>
 </p>
-<figcaption>Figur: Forenklet snitt gjennom en elektrolysecelle for aluminium. Grå kuler er aluminiumioner (Al<sup>3+</sup>), røde kuler er oksidioner (O<sup>2−</sup>), og hvite bobler er CO<sub>2</sub>. Trykk på anoden eller aluminiumet for å se delreaksjonene. Strømkretsen utenfor cellen er ikke tegnet. Se <a href="elektrolyse.html">Elektrolyse</a>. Råstoffet kommer inn til venstre og metallet går ut til høyre, så det er lett å følge. I en ekte celle sitter materne i en kanal midt mellom anoderadene, og metallet tappes i den ene enden. En ekte celle er ca. 10–15 meter lang og har 20–40 anoder.</figcaption>
+<p class="al-knapper al-steg">
+  <button type="button" id="al-forrige">◀ Forrige</button>
+  <button type="button" id="al-neste">Neste ▶</button>
+</p>
+</div>
+</div>
 </figure>
+<p><small>Om modellen: Strømkretsen utenfor cellen er ikke tegnet, se <a href="elektrolyse.html">Elektrolyse</a>. Råstoffet kommer inn til venstre og metallet går ut til høyre, så det er lett å følge. I en ekte celle sitter materne i en kanal midt mellom anoderadene, og metallet tappes i den ene enden. En ekte celle er ca. 10–15 meter lang og har 20–40 anoder.</small></p>
 
 <h2>Reaksjonene i cellen</h2>
 <p>Katoden (−), reduksjon: \( \ce{Al^3+ + 3e- -> Al} \)</p>
@@ -244,7 +262,7 @@
   var ANODER = [[165, 215], [385, 435]];
   var BUNN_ANODE = 187, METALL_START = 255, METALL_MAKS = 236;
   var metallTopp = METALL_START, paa = false, sist = 0;
-  var korn = [], draaper = [], materTid = 0, tapper = false, oseNivaa = 0;
+  var korn = [], draaper = [], materTid = 0, tapper = false, oseNivaa = 0, oseVent = 0;
   var tappevei = document.getElementById("al-tappevei"), tappeLengde = tappevei.getTotalLength();
   var ose = document.getElementById("al-ose");
 
@@ -321,16 +339,20 @@
     if (!tapper && metallTopp <= METALL_MAKS) { tapper = true; metallTekst.textContent = "aluminium tappes ut"; }
     if (tapper) {
       metallTopp += 8 * dt;
-      oseNivaa = Math.min(40, oseNivaa + 18 * dt);
       if (Math.random() < 12 * dt) {
         var d = lagEl("circle", { r: 3, fill: "#9aa3ad" });
         lag.appendChild(d); draaper.push({ el: d, s: 0 });
       }
       if (metallTopp >= METALL_START) { metallTopp = METALL_START; tapper = false; metallTekst.textContent = "Flytende aluminium: Al³⁺ + 3 e⁻ → Al"; }
-    } else if (oseNivaa >= 40) { oseNivaa = 0; }
+      oseVent = 0;
+    } else if (oseNivaa > 0 && draaper.length === 0) {
+      oseVent += dt;                     // full øse blir stående litt før den kjøres bort
+      if (oseVent > 2) { oseNivaa = 0; oseVent = 0; }
+    }
+    // Øsa fylles først når en dråpe kommer fram
     draaper = draaper.filter(function (o) {
       o.s += 110 * dt;
-      if (o.s >= tappeLengde) { lag.removeChild(o.el); return false; }
+      if (o.s >= tappeLengde) { lag.removeChild(o.el); oseNivaa = Math.min(40, oseNivaa + 1.4); return false; }
       var p = tappevei.getPointAtLength(o.s); o.el.setAttribute("cx", p.x); o.el.setAttribute("cy", p.y); return true;
     });
     ose.setAttribute("y", (256 - oseNivaa).toFixed(1)); ose.setAttribute("height", oseNivaa.toFixed(1));
@@ -343,7 +365,7 @@
   knapp.addEventListener("click", function () {
     paa = !paa;
     knapp.setAttribute("aria-pressed", paa ? "true" : "false");
-    knapp.textContent = paa ? "⏸ Slå av strømmen" : "⚡ Slå på strømmen";
+    knapp.textContent = paa ? "⏸ Av" : "⚡ På";
     if (rolig) { statisk.setAttribute("display", paa ? "inline" : "none"); return; }
     settSynlig(paa);
     if (!paa) { bobler.concat(korn, draaper).forEach(function (b) { lag.removeChild(b.el); }); bobler = []; korn = []; draaper = []; }
@@ -367,19 +389,19 @@
 
   // Forklaringer
   var DELER = {
-    anode: { tittel: "1 Anoder av karbon (+)",
+    anode: { tittel: "6 Anoder av karbon (+)",
       tekst: "<p>Anodene er store blokker av karbon som henger ned i badet. De er koblet til plusspolen. Her gir oksidionene fra seg elektroner, og oksygenet reagerer med karbonet:</p><p><strong>C + 2 O<sup>2−</sup> → CO<sub>2</sub> + 4 e<sup>−</sup></strong></p><p>Dette er en <strong>oksidasjon</strong>. Anoden blir brukt opp og må byttes etter omtrent en månedstid. I fremtiden kan anoder som ikke brukes opp, eller nye prosesser uten karbon, kutte CO<sub>2</sub>-utslippet.</p>" },
     bad: { tittel: "2 Elektrolytt: smeltet kryolitt",
       tekst: "<p>Badet er smeltet kryolitt ved ca. 960 °C, med noen prosent aluminiumoksid løst i. Det inneholder ioner som kan bevege seg, og derfor leder det strøm. Strømmen som går gjennom badet, holder det varmt, så cellen trenger ingen egen fyring.</p><p>Aluminiumoksid tilsettes jevnlig gjennom hull i skorpen øverst. Blir det for lite oksid i badet, får cellen en <strong>anodeeffekt</strong>: spenningen stiger, og det dannes fluorgasser som er svært sterke klimagasser. Derfor styres tilsetningen nøye.</p>" },
-    aluminium: { tittel: "3 Flytende aluminium og katode (−)",
+    aluminium: { tittel: "4 Flytende aluminium og katode (−)",
       tekst: "<p>Hele bunnen av cellen er katoden: karbonblokker som er koblet til minuspolen. Aluminiumet som dannes, er flytende og tyngre enn badet, så det samler seg i bunnen. Metallet blir selve katoden. Her skjer <strong>reduksjonen</strong>:</p><p><strong>Al<sup>3+</sup> + 3 e<sup>−</sup> → Al</strong></p><p>En gang i døgnet <strong>tappes</strong> metallet ut med et vakuumrør og fraktes til støperiet, der det blir barrer, bolter eller legeringer.</p>" },
-    avgass: { tittel: "4 Avgass og rensing",
+    avgass: { tittel: "7 Avgass og rensing",
       tekst: "<p>En ekte celle er dekket til med lokk, og gassen suges ut. I figuren er lokket utelatt, og gassen går rett ut gjennom et rør. Den inneholder mest CO<sub>2</sub>, men også fluorforbindelser og støv.</p><p>Gassen blåses gjennom aluminiumoksid i et renseanlegg. Fluoren binder seg til oksidet, og oksidet brukes så som råstoff i cellene. Slik kommer fluoren tilbake til badet i stedet for ut i lufta. CO<sub>2</sub> slippes foreløpig ut.</p>" },
-    mater: { tittel: "6 Mater: aluminiumoksid inn",
+    mater: { tittel: "1 Mater: aluminiumoksid inn",
       tekst: "<p>Aluminiumoksid lagres i en silo over cellene og fylles på automatisk. En <strong>mater</strong> slår hull i skorpen med en stålstang og slipper ned en liten porsjon oksid, ca. 1–2 kg, med et par minutters mellomrom. En celle har flere matere, og de sitter i en kanal midt mellom anoderadene. I figuren er materen tegnet til venstre for at det skal være lett å se hvor råstoffet kommer inn.</p><p>Oksidet løser seg i badet og blir til Al<sup>3+</sup> og O<sup>2−</sup>. Styresystemet passer på at det verken blir for lite oksid (anodeeffekt) eller for mye (oksid som ikke løser seg, legger seg på bunnen).</p>" },
-    tapping: { tittel: "7 Tapping: aluminium ut",
+    tapping: { tittel: "5 Tapping: aluminium ut",
       tekst: "<p>Metallet som samler seg i bunnen, tas ut ca. én gang i døgnet. En stor, varmeisolert <strong>tappeøse</strong> henger i en kran over cellen. Fra lokket på øsa går et rør ned gjennom et tappehull i den ene enden av cellen og ned i metallet. Det lages <strong>vakuum</strong> (undertrykk) i øsa, og metallet suges opp gjennom røret. Det tas ut omtrent like mye metall som cellen har laget siden forrige tapping.</p><p>Øsa kjøres til støperiet. Der blir metallet renset, legert og støpt til barrer, bolter eller plater. Badet blir liggende igjen i cellen.</p>" },
-    strom: { tittel: "5 Likestrøm inn",
+    strom: { tittel: "3 Likestrøm inn",
       tekst: "<p>En <strong>likeretter</strong> gjør vekselstrøm fra nettet om til likestrøm. Hver celle trenger bare ca. 4–4,5 volt, men strømmen er flere hundre tusen ampere. Derfor kobles hundrevis av celler i serie, og strømmen går i tykke skinner av aluminium.</p><p>I virkeligheten går strømskinnene fra katoden i én celle videre til anodene i neste celle. Likeretteren sitter i enden av hele rekka. Strømmen kommer inn i anodene (+) ovenfra og går ut gjennom katodebunnen (−). Ute i strømkretsen går elektronene motsatt vei: fra anodene, gjennom likeretteren og inn i katoden. Den store strømmen gir sterke magnetfelt i hallen.</p>" }
   };
   var info = document.getElementById("al-info"), forrigeFokus = null;
@@ -387,15 +409,22 @@
     document.querySelectorAll(".al-del").forEach(function (g) { g.classList.toggle("valgt", g.getAttribute("data-del") === navn); });
     document.querySelectorAll(".al-knapper button[data-del]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-del") === navn ? "true" : "false"); });
   }
-  function lukk() { if (info.hidden) return; info.hidden = true; marker(null); if (forrigeFokus) forrigeFokus.focus(); }
-  function velg(navn) {
-    var d = DELER[navn]; forrigeFokus = document.activeElement;
-    info.innerHTML = '<button type="button" class="al-lukk">✕ Lukk</button><div class="boks-tittel">' + d.tittel + "</div>" + d.tekst;
-    info.hidden = false; info.scrollTop = 0; marker(navn);
-    var k = info.querySelector(".al-lukk"); k.addEventListener("click", lukk); k.focus();
-    var r = info.parentNode.getBoundingClientRect();
-    if (r.top < 0) info.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
+  // Rekkefølgen følger stoffet: råstoff inn → aluminium ut
+  var REKKE = ["mater", "bad", "strom", "aluminium", "tapping", "anode", "avgass"], valgt = -1;
+  var forrigeK = document.getElementById("al-forrige"), nesteK = document.getElementById("al-neste");
+  function oppdaterSteg() { forrigeK.disabled = valgt <= 0; nesteK.disabled = valgt >= REKKE.length - 1; }
+  function lukk() {
+    valgt = -1; marker(null); oppdaterSteg();
+    info.innerHTML = '<div class="boks-tittel">Slik bruker du modellen</div><p>Trykk på <strong>⚡ På</strong> for å slå på strømmen og se ionene bevege seg.</p><p>Trykk på en nummerert del i figuren, eller trykk <strong>Neste</strong> for å gå gjennom cellen. Råstoffet kommer inn (1) og løses i smelten (2). Strømmen (3) driver reaksjonene: aluminium dannes ved katoden (4) og tappes ut (5). Oksygenet reagerer med karbonanodene (6) og går ut som CO<sub>2</sub> i avgassen (7).</p>';
   }
+  function velg(navn) {
+    var d = DELER[navn]; valgt = REKKE.indexOf(navn);
+    info.innerHTML = '<div class="boks-tittel">' + d.tittel + "</div>" + d.tekst;
+    marker(navn); oppdaterSteg();
+  }
+  forrigeK.addEventListener("click", function () { if (valgt > 0) velg(REKKE[valgt - 1]); });
+  nesteK.addEventListener("click", function () { if (valgt < REKKE.length - 1) velg(REKKE[valgt + 1]); });
+  lukk();
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") lukk(); });
   document.querySelectorAll(".al-del").forEach(function (g) {
     g.addEventListener("click", function () { velg(g.getAttribute("data-del")); });
