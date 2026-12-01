@@ -463,9 +463,10 @@
       });
       // Oppgaver og Ressurser nås fra temaets oversiktsside, ikke fra menyen.
       sidemeny.appendChild(lag("div", "sidemeny-overskrift", "Verktøy"));
-      var ol = lenke("temaer/" + TEMA.mappe + "/index.html#ordliste", "", "ps-knapp ps-sidemeny");
+      var ol = lag("button", "ps-knapp ps-sidemeny");
+      ol.type = "button";
+      ol.addEventListener("click", aapneOrdkort);
       ol.innerHTML = '<svg class="ikon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><span>Ordliste og ordkort</span>';
-      if (/\/index\.html$/.test(HER)) ol.addEventListener("click", function () { var b = document.getElementById("ordliste"); if (b) b.open = true; });
       sidemeny.appendChild(ol);
       if (TEMA.periodesystem) sidemeny.appendChild(psKnapp("ps-knapp ps-sidemeny"));
     } else {
@@ -801,17 +802,157 @@
         if (c.length >= 2) ord.push({ begrep: tekst(0), forklaring: tekst(iForkl), engelsk: VIS_ENGELSK ? tekst(iEng) : "" });
       });
       if (ord.length < 2) return;
-      var harForklaring = ord.some(function (o) { return o.forklaring; });
       var aapne = lag("button", "ordkort-knapp");
       aapne.type = "button";
       aapne.textContent = "Øv med ordkort (" + ord.length + ")";
       tabell.parentNode.insertBefore(aapne, tabell);
-      var boks = lag("div", "ordkort");
+      var spill = lagKortspill(ord);
+      var boks = spill.boks;
       boks.hidden = true;
+      tabell.parentNode.insertBefore(boks, tabell);
+      aapne.addEventListener("click", function () {
+        boks.hidden = !boks.hidden;
+        aapne.textContent = boks.hidden ? "Øv med ordkort (" + ord.length + ")" : "Skjul ordkort";
+        if (!boks.hidden) spill.vis();
+      });
+    });
+  }
+
+  // Leser ordlisten (h2 «Ordliste» + tabell) i et dokument eller element
+  function lesOrd(rot) {
+    var ut = [];
+    Array.prototype.some.call(rot.querySelectorAll("h2"), function (h) {
+      if (!/^ordliste/i.test(h.textContent.trim())) return false;
+      var tabell = h.nextElementSibling;
+      while (tabell && tabell.tagName !== "TABLE" && tabell.tagName !== "H2") tabell = tabell.nextElementSibling;
+      if (!tabell || tabell.tagName !== "TABLE") return false;
+      var hoder = Array.prototype.map.call(tabell.querySelectorAll("thead th"), function (th) { return th.textContent.trim().toLowerCase(); });
+      var iF = hoder.findIndex(function (x) { return /forklaring|betydning/.test(x); });
+      var iE = hoder.findIndex(function (x) { return /engelsk|english/.test(x); });
+      if (iF === -1) return false;
+      Array.prototype.forEach.call(tabell.querySelectorAll("tbody tr"), function (tr) {
+        var c = tr.querySelectorAll("td");
+        var t = function (i) { return i > -1 && c[i] ? c[i].textContent.trim() : ""; };
+        if (t(0) && t(iF)) ut.push({ begrep: t(0), forklaring: t(iF), engelsk: VIS_ENGELSK ? t(iE) : "" });
+      });
+      return true;
+    });
+    return ut;
+  }
+
+  // ---------- Ordkort fra venstremenyen (vindu over siden) ----------
+  var SIDEORD = [];
+  function huskSideord() {
+    SIDEORD = lesOrd(main);
+    if (!SIDEORD.length) return;
+    try { localStorage.setItem("kpl-ord:" + HER, JSON.stringify(SIDEORD)); } catch (e) { /* privat modus */ }
+  }
+  function hentOrdFraSide(fil) {
+    return new Promise(function (ok) {
+      var reserve = function () {
+        try { ok(JSON.parse(localStorage.getItem("kpl-ord:" + fil) || "null")); } catch (e) { ok(null); }
+      };
+      try {
+        var x = new XMLHttpRequest();
+        x.open("GET", adresse(fil));
+        x.onload = function () {
+          if (x.status && x.status !== 200) return reserve();
+          var ord = lesOrd(new DOMParser().parseFromString(x.responseText, "text/html"));
+          ok(ord); // side uten ordliste gir tom liste
+        };
+        x.onerror = reserve;
+        x.send();
+      } catch (e) { reserve(); }
+    });
+  }
+  function aapneOrdkort() {
+    var erOversikt = /\/index\.html$/.test(HER);
+    var emne = null, side = null;
+    if (TEMA) emner(TEMA).forEach(function (e) {
+      e.sider.forEach(function (s) { if (s.fil === HER) { emne = e; side = s; } });
+    });
+    var oppsummering = side && (side.sidetype === "sjekk" || side.sidetype === "vurdering");
+    if (erOversikt || (SIDEORD.length && !oppsummering)) {
+      return visOrdkortVindu(SIDEORD, erOversikt ? "Alle begreper i temaet" : "Begreper på denne siden", "");
+    }
+    if (!emne) return visOrdkortVindu([], "Ordkort", "");
+    var filer = emne.sider.filter(function (s) { return s.fil && s.type === "fagstoff" && !s.fordypning && s.fil !== HER; }).map(function (s) { return s.fil; });
+    var vindu = visOrdkortVindu(null, "Begreper i emnet" + (emne.navn ? ": " + emne.navn : ""), "Henter begreper …");
+    Promise.all(filer.map(hentOrdFraSide)).then(function (lister) {
+      var sett = {}, alle = [], mangler = 0;
+      lister.forEach(function (l) {
+        if (!l) { mangler++; return; }
+        l.forEach(function (o) { var k = o.begrep.toLowerCase(); if (!sett[k]) { sett[k] = 1; alle.push(o); } });
+      });
+      SIDEORD.forEach(function (o) { var k = o.begrep.toLowerCase(); if (!sett[k]) { sett[k] = 1; alle.push(o); } });
+      vindu.fyll(alle, mangler ? "Noen sider i emnet er ikke med. Åpne dem først, så kommer begrepene deres med her." : "");
+    });
+  }
+  // Tips på «Hva kan du nå?» og vurderingssider: øv på begrepene i emnet
+  function byggOrdtestTips() {
+    if (!TEMA) return;
+    var emne = null, side = null;
+    emner(TEMA).forEach(function (e) {
+      e.sider.forEach(function (s) { if (s.fil === HER) { emne = e; side = s; } });
+    });
+    if (!side || !emne || !emne.navn) return;
+    if (side.sidetype !== "sjekk" && side.sidetype !== "vurdering") return;
+    var fagsamtale = /fagsamtale/i.test((emne.vurdering || "") + " " + document.title);
+    var boks = lag("div", "boks tips ordtest-tips");
+    boks.appendChild(lag("div", "boks-tittel", fagsamtale ? "Tips før fagsamtalen" : "Tips før vurderingen"));
+    boks.appendChild(lag("p", "", "Øv på begrepene fra hele emnet med ordkort. Prøv å forklare hvert begrep med egne ord før du snur kortet." +
+      (fagsamtale ? " Å kunne fagordene og forklare dem er noe av det viktigste i en fagsamtale." : "")));
+    var knapp = lag("button", "ordkort-knapp", "Øv på begrepene i emnet");
+    knapp.type = "button";
+    knapp.addEventListener("click", aapneOrdkort);
+    boks.appendChild(knapp);
+    var etter = main.querySelector(".ingress") || main.querySelector(".merker") || main.querySelector("h1");
+    if (etter) etter.parentNode.insertBefore(boks, etter.nextSibling); else main.insertBefore(boks, main.firstChild);
+  }
+
+  function visOrdkortVindu(ord, tittel, melding) {
+    var gammel = document.getElementById("ordkort-vindu");
+    if (gammel) gammel.remove();
+    var d = lag("dialog", "ordkort-vindu");
+    d.id = "ordkort-vindu";
+    d.setAttribute("aria-label", tittel);
+    var topp = lag("div", "ordkort-vindu-topp");
+    topp.appendChild(lag("h2", "", tittel));
+    var lukk = lag("button", "ordkort-lukk", "×");
+    lukk.type = "button";
+    lukk.setAttribute("aria-label", "Lukk");
+    lukk.addEventListener("click", function () { d.close(); });
+    topp.appendChild(lukk);
+    d.appendChild(topp);
+    var innhold = lag("div", "ordkort-vindu-innhold");
+    d.appendChild(innhold);
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("close", function () { d.remove(); });
+    document.body.appendChild(d);
+    function fyll(liste, merknad) {
+      innhold.innerHTML = "";
+      if (!liste || !liste.length) {
+        innhold.appendChild(lag("p", "", "Det finnes ingen begreper å øve på her ennå."));
+      } else {
+        innhold.appendChild(lag("p", "ordkort-antall", liste.length + " begreper. Klikk på kortet for å snu det."));
+        var spill = lagKortspill(liste.slice());
+        innhold.appendChild(spill.boks);
+        spill.vis();
+      }
+      if (merknad) innhold.appendChild(lag("p", "ordkort-merknad", merknad));
+    }
+    if (ord) fyll(ord, melding); else innhold.appendChild(lag("p", "", melding));
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    return { fyll: fyll };
+  }
+
+  // Selve kortstokken: kort som snus, med Forrige, Neste, Bland og retning
+  function lagKortspill(ord) {
+    var harForklaring = ord.some(function (o) { return o.forklaring; });
+    var boks = lag("div", "ordkort");
       var baksideNavn = harForklaring ? "Forklaring" : "Engelsk";
       boks.innerHTML = '<div class="ordkort-kort" tabindex="0" role="button" aria-label="Snu kortet"><small></small><strong></strong><span class="ordkort-ekstra"></span><span class="ordkort-hint">Klikk for å snu</span></div>' +
         '<div class="ordkort-knapper"><button type="button" data-g="forrige">← Forrige</button><span class="ordkort-teller"></span><button type="button" data-g="neste">Neste →</button><button type="button" data-g="bland">Bland</button><button type="button" data-g="retning">' + baksideNavn + ' først</button></div>';
-      tabell.parentNode.insertBefore(boks, tabell);
       var n = 0, snudd = false, baksideForst = false;
       var kort = boks.querySelector(".ordkort-kort");
       function vis() {
@@ -836,12 +977,7 @@
         if (g === "retning") { baksideForst = !baksideForst; e.target.textContent = baksideForst ? "Begrep først" : baksideNavn + " først"; }
         snudd = false; vis();
       });
-      aapne.addEventListener("click", function () {
-        boks.hidden = !boks.hidden;
-        aapne.textContent = boks.hidden ? "Øv med ordkort (" + ord.length + ")" : "Skjul ordkort";
-        if (!boks.hidden) vis();
-      });
-    });
+      return { boks: boks, vis: vis };
   }
 
   // ---------- Ordlisten: forklaring i teksten + sammenleggbar boks ----------
@@ -1119,7 +1255,8 @@
     if (gammel) {
       plass = gammel;
       var el = gammel.nextElementSibling;
-      while (el && el.tagName !== "H2") { var neste = el.nextElementSibling; el.remove(); el = neste; }
+      // Stopp ved neste overskrift, også når ordlisten allerede er pakket inn i en boks
+      while (el && el.tagName !== "H2" && !el.classList.contains("ordliste-boks")) { var neste = el.nextElementSibling; el.remove(); el = neste; }
     }
     if (!antall) { if (gammel) gammel.remove(); return; }
     var d = lag("details", "ordliste-boks alle-sider");
@@ -1179,6 +1316,7 @@
   // ---------- Start ----------
   fjernTommeSeksjoner();
   byggQuiz();
+  huskSideord();
   byggOrdkort();
   byggOrdliste();
   lastFormler();
@@ -1189,6 +1327,7 @@
     byggSidetype();
     byggEmnekort();
     byggAlleSider();
+    byggOrdtestTips();
     byggUndertemakort();
     if (!erForside) { byggSidemeny(); byggBla(); byggToc(); }
     byggTemakort();

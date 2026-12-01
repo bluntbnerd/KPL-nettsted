@@ -1019,3 +1019,14 @@ body.med-temabrikker main > .seksjon-tittel:first-of-type { display: none; }
   h1 { font-size: 2rem; }
   .helt h1 { font-size: 2.4rem; }
 }
+
+/* Ordkort i vindu (fra «Ordliste og ordkort» i venstremenyen) */
+.ordkort-vindu { border: none; border-radius: 12px; padding: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--flate); color: inherit; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.ordkort-vindu::backdrop { background: rgba(0,0,0,.45); }
+.ordkort-vindu-topp { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px 0; }
+.ordkort-vindu-topp h2 { margin: 0; font-size: 1.15rem; }
+.ordkort-lukk { background: none; border: none; font-size: 1.6rem; line-height: 1; cursor: pointer; color: inherit; padding: 4px 8px; }
+.ordkort-vindu-innhold { padding: 8px 18px 18px; }
+.ordkort-vindu .ordkort { margin: 0; }
+.ordkort-antall, .ordkort-merknad { font-size: .9rem; opacity: .8; margin: .3em 0 .8em; }
+.ordkort-merknad { margin-top: 1em; }
