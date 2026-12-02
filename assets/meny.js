@@ -889,15 +889,18 @@
     });
   }
   // ---------- Forstørr-knapp på figurer med tegning, simulering eller animasjon ----------
-  // Figuren kan bli bredere enn tekstspalten når det er plass til høyre. Tekst som sto ved
+  // Figuren kan bli like bred som tekstspalten. Tekst som sto ved
   // siden av figuren, havner da under.
   function byggForstorr() {
     var figurer = Array.prototype.filter.call(main.querySelectorAll("figure"), function (f) {
       return f.querySelector("svg, canvas, iframe, video") && !f.closest(".quiz, .ordliste-boks");
     });
     if (!figurer.length) return;
-    var MAKS = 1150;
-    function ledig(f) { return Math.min(MAKS, document.documentElement.clientWidth - f.getBoundingClientRect().left - 24); }
+    // Figuren blir aldri bredere enn tekstspalten (bestemt av kjemilæreren 2.12.2026)
+    function ledig() {
+      var cs = getComputedStyle(main);
+      return main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    }
     // Bredden begrenses også av skjermhøyden, så hele figuren får plass uten å rulle
     function settBredde(f) {
       var el = f.querySelector("svg, canvas, iframe, video");
@@ -914,7 +917,7 @@
         // Knappen vises bare når figuren kan bli tydelig større
         var el = f.querySelector("svg, canvas, iframe, video"), r = el.getBoundingClientRect();
         var maks = r.width ? Math.min(ledig(f), (window.innerHeight - 110) * r.width / Math.max(r.height, 1)) : 0;
-        k.hidden = maks < r.width + 120;
+        k.hidden = maks < r.width + 80;
       });
     }
     figurer.forEach(function (f) {
