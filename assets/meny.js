@@ -888,6 +888,54 @@
       vindu.fyll(alle, mangler ? "Noen sider i emnet er ikke med. Åpne dem først, så kommer begrepene deres med her." : "");
     });
   }
+  // ---------- Forstørr-knapp på figurer med tegning, simulering eller animasjon ----------
+  // Figuren kan bli bredere enn tekstspalten når det er plass til høyre. Tekst som sto ved
+  // siden av figuren, havner da under.
+  function byggForstorr() {
+    var figurer = Array.prototype.filter.call(main.querySelectorAll("figure"), function (f) {
+      return f.querySelector("svg, canvas, iframe, video") && !f.closest(".quiz, .ordliste-boks");
+    });
+    if (!figurer.length) return;
+    var MAKS = 1150;
+    function ledig(f) { return Math.min(MAKS, document.documentElement.clientWidth - f.getBoundingClientRect().left - 24); }
+    // Bredden begrenses også av skjermhøyden, så hele figuren får plass uten å rulle
+    function settBredde(f) {
+      var el = f.querySelector("svg, canvas, iframe, video");
+      var r = el.getBoundingClientRect();
+      var forhold = r.width ? r.height / r.width : 0;
+      var b = ledig(f);
+      if (forhold) b = Math.min(b, (window.innerHeight - 110) / forhold);
+      f.style.width = Math.max(b, 0) + "px";
+    }
+    function oppdaterKnapper() {
+      figurer.forEach(function (f) {
+        var k = f.querySelector(".forstorr-knapp");
+        if (f.classList.contains("forstorret")) { settBredde(f); return; }
+        // Knappen vises bare når figuren kan bli tydelig større
+        var el = f.querySelector("svg, canvas, iframe, video"), r = el.getBoundingClientRect();
+        var maks = r.width ? Math.min(ledig(f), (window.innerHeight - 110) * r.width / Math.max(r.height, 1)) : 0;
+        k.hidden = maks < r.width + 120;
+      });
+    }
+    figurer.forEach(function (f) {
+      var k = lag("button", "forstorr-knapp");
+      k.type = "button";
+      k.innerHTML = '<span aria-hidden="true">⤢</span> Forstørr';
+      k.addEventListener("click", function () {
+        var paa = !f.classList.contains("forstorret");
+        f.classList.toggle("forstorret", paa);
+        if (f.parentElement && f.parentElement !== main) f.parentElement.classList.toggle("har-forstorret", paa);
+        if (paa) settBredde(f); else f.style.width = "";
+        k.innerHTML = paa ? '<span aria-hidden="true">⤡</span> Forminsk' : '<span aria-hidden="true">⤢</span> Forstørr';
+        if (!paa) oppdaterKnapper();
+        f.scrollIntoView({ block: "nearest" });
+      });
+      f.insertBefore(k, f.firstChild);
+    });
+    oppdaterKnapper();
+    window.addEventListener("resize", oppdaterKnapper);
+  }
+
   // Tips på «Hva kan du nå?» og vurderingssider: øv på begrepene i emnet
   function byggOrdtestTips() {
     if (!TEMA) return;
@@ -1329,6 +1377,7 @@
     byggAlleSider();
     byggOrdtestTips();
     byggUndertemakort();
+    if (!erForside) byggForstorr();
     if (!erForside) { byggSidemeny(); byggBla(); byggToc(); }
     byggTemakort();
     byggNaa();

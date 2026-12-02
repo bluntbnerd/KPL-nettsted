@@ -705,6 +705,8 @@ html.design-laeringslab .toc { display: none; }
   html.design-laeringslab .oppsett:not(.ingen-sti) { max-width: none; margin: 0; justify-content: start; }
   html.design-laeringslab .oppsett.ingen-sti,
   html.design-laeringslab .oppsett.ingen-sti.uten-toc { grid-template-columns: minmax(0, 820px); }
+  /* Brødsmulestien starter på linje med teksten, ikke midt på siden */
+  html.design-laeringslab body.i-tema .banner-indre { max-width: none; margin: 0; padding-left: calc(clamp(16px, 2.5vw, 48px) + 230px + clamp(28px, 3vw, 56px)); }
 }
 html.design-laeringslab main { padding-top: 16px; line-height: 1.7; }
 html.design-laeringslab main p, html.design-laeringslab main ul, html.design-laeringslab main ol { margin-bottom: 1.2em; }
@@ -1030,3 +1032,16 @@ body.med-temabrikker main > .seksjon-tittel:first-of-type { display: none; }
 .ordkort-vindu .ordkort { margin: 0; }
 .ordkort-antall, .ordkort-merknad { font-size: .9rem; opacity: .8; margin: .3em 0 .8em; }
 .ordkort-merknad { margin-top: 1em; }
+
+/* Forstørr-knapp på figurer med tegning eller simulering */
+figure:has(> .forstorr-knapp) { position: relative; }
+.forstorr-knapp { display: inline-flex; align-items: center; gap: 4px; float: right; margin: 0 0 6px 8px; font: inherit; font-size: .8rem; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--linje); background: var(--flate); color: var(--tekst); cursor: pointer; position: relative; z-index: 2; }
+.forstorr-knapp:hover { border-color: var(--tema); }
+.forstorr-knapp[hidden] { display: none; }
+figure.forstorret { max-width: none !important; flex: none !important; position: relative; z-index: 1; }
+figure.forstorret svg, figure.forstorret canvas, figure.forstorret video { width: 100% !important; max-width: none !important; height: auto !important; }
+figure.forstorret iframe { width: 100% !important; max-width: none !important; }
+figure.forstorret div:has(svg, canvas) { max-width: none !important; width: 100%; }
+.har-forstorret { display: block !important; }
+.har-forstorret > * { max-width: 760px; }
+.har-forstorret > figure.forstorret { max-width: none; }
