@@ -65,7 +65,8 @@ KPL.sti("02-kjemi-og-beregninger", [
       { fil: "aluminium-elektrolyse.html", tittel: "Øv: aluminiumsverket (simulering)", meny: "Aluminiumsverket", type: "simulering", status: "utkast" },
       { fil: "galvanisk-element.html", tittel: "Galvanisk element", meny: "Galvanisk element", type: "fagstoff", status: "utkast" },
       { fil: "korrosjon.html", tittel: "Korrosjon", type: "fagstoff", status: "utkast" },
-      { fil: "hva-kan-du-na-2d.html", tittel: "Hva kan du nå?", type: "sjekk", status: "utkast" }
+      { fil: "hva-kan-du-na-2d.html", tittel: "Hva kan du nå?", type: "sjekk", status: "utkast" },
+      { fil: "smelteverk-mangan.html", tittel: "Smelteverket: metall med karbon i stedet for strøm", meny: "Smelteverket", type: "fagstoff", status: "utkast", fordypning: true }
     ]
   },
   {
