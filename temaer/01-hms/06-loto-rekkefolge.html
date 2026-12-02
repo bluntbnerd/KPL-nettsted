@@ -103,7 +103,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 
 <div class="sim">
   <h2>Sett stegene i riktig rekkefølge</h2>
-  <p class="hint">En pumpe skal skiftes. Trykk på stegene i den rekkefølgen du mener er riktig.</p>
+  <p class="hint">En pumpe skal skiftes. Den har en reservepumpe. Trykk på stegene i den rekkefølgen du mener er riktig.</p>
   <div class="loto">
     <div id="loto-pool"></div>
     <div class="panel"><strong>Din rekkefølge</strong><ol id="loto-valgt"></ol></div>
@@ -112,35 +112,89 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   <div id="loto-svar" aria-live="polite"></div>
 </div>
 
+<div class="boks advarsel">
+  <div class="boks-tittel">Sikkerhet</div>
+  <p>Stoppknappen er ikke en sikring. Ta aldri bort en annens lås, og start aldri utstyr som har en lås eller merkelapp på seg.</p>
+</div>
+
+<h2>Når jobben er ferdig: tilbakelevering</h2>
+<p>Når utstyret skal i drift igjen, kalles det <strong>tilbakelevering</strong>. Da gjør du dette:</p>
+<ol>
+  <li>Fjern verktøy, og sett utstyret sammen med vern.</li>
+  <li>Kontroller at blindinger er fjernet og tømmeventiler stengt.</li>
+  <li>Hver person fjerner sin egen lås, aldri en annens.</li>
+  <li>Fyll utstyret, luft det og sjekk for lekkasje.</li>
+  <li>Gi beskjed til kontrollrommet, og start opp etter prosedyren.</li>
+  <li>Avslutt arbeidstillatelsen.</li>
+</ol>
+
 <h2>Test deg selv</h2>
-<details><summary>1. Hvorfor kommer «Kontroller at utstyret er energifritt» før «Utfør arbeidet»?</summary><p>Fordi en ventil kan lekke, eller du kan ha låst feil bryter. Du må prøve å starte og lese av trykket for å være sikker på at all energi faktisk er borte.</p></details>
-<details><summary>2. Hva gjør du når jobben er ferdig?</summary><p>Du går baklengs: fjern verktøy, sett utstyret sammen, fjern låsene og start opp etter prosedyren.</p></details>
+<div class="quiz">
+  <p>1. Hvorfor kommer «Kontroller at utstyret er energifritt» før «Utfør arbeidet»?</p>
+  <ul>
+    <li>Fordi det står sist i prosedyren</li>
+    <li data-riktig>Fordi en ventil kan lekke, eller du kan ha låst feil bryter</li>
+    <li>Fordi kontrollrommet må få tid til å stoppe pumpen</li>
+  </ul>
+  <p class="forklaring">Du prøver å starte (pumpen skal ikke starte), setter bryteren tilbake til stopp og ser at trykkmåleren viser 0 bar. Først da vet du at all energi faktisk er borte.</p>
+</div>
+<div class="quiz">
+  <p>2. Hvorfor settes låsen på før pumpen trykkavlastes og tømmes?</p>
+  <ul>
+    <li data-riktig>Fordi ingen da kan åpne en ventil eller starte pumpen mens du tømmer den</li>
+    <li>Fordi låsen gjør at pumpen tømmes raskere</li>
+    <li>Det spiller ingen rolle hvilken rekkefølge det skjer i</li>
+  </ul>
+  <p class="forklaring">Tømmer du før utstyret er låst, kan noen åpne en ventil eller starte pumpen mens du står ved den.</p>
+</div>
+<div class="quiz">
+  <p>3. Jobben er ferdig. Hva er riktig når låsene skal fjernes?</p>
+  <ul>
+    <li>Den siste som går, fjerner alle låsene</li>
+    <li data-riktig>Hver person fjerner sin egen lås, etter at verktøy er fjernet og utstyret er satt sammen</li>
+    <li>Kontrollrommet fjerner alle låsene før utstyret settes sammen</li>
+  </ul>
+  <p class="forklaring">Ingen fjerner en annens lås. Låsene tas først bort når utstyret er satt sammen og blindinger er fjernet.</p>
+</div>
+
+<h2>Ordliste</h2>
+<table>
+  <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
+  <tbody>
+    <tr><td>restenergi</td><td>Energi som er igjen i utstyret etter at det er stoppet, for eksempel trykk, varme eller en spent fjær.</td><td>stored energy</td></tr>
+    <tr><td>tilbakelevering</td><td>Å overføre utstyret fra vedlikehold til drift igjen, etter kontroll av at det er satt sammen, fritt for låser og klart til å startes.</td><td>handback, return to service</td></tr>
+  </tbody>
+</table>
 
 <h2>Les mer</h2>
 <ul>
   <li><a href="06-loto.html">Lås og merk og lukkede rom</a>.</li>
+  <li><a href="../06-drift-og-vedlikehold/sikker-jobbing-vedlikehold.html">Sikker jobbing ved vedlikehold</a>: klargjøring og tilbakelevering av en pumpe.</li>
 </ul>
 <p><small>Om kildene: Teksten, eksemplene og figurene på denne siden er laget for dette nettstedet. Siden bygger på undervisningsopplegg i kjemiprosess- og laboratoriefag ved Sauda vgs, som er utarbeidet med utgangspunkt i blant annet <em>Kjemien stemmer</em>, <em>Laboranten</em> og åpne nettkilder.</small></p>
 </main>
 <script>
 {
   /* LOTO */
-  const STEG = ['Planlegg jobben og informer kontrollrommet og de berørte',
-    'Stopp pumpen på vanlig måte',
-    'Isoler energikildene: bryt strømmen og steng ventilene inn og ut',
+  const STEG = ['Planlegg jobben, få arbeidstillatelse og informer kontrollrommet og de berørte',
+    'Start reservepumpen, og stopp pumpen på vanlig måte',
+    'Isoler energikildene: bryt strømmen på bryteren og steng ventilene inn og ut',
     'Sett på personlig lås og merkelapp',
-    'Fjern restenergi: trykkavlast, tøm og spyl pumpen',
-    'Kontroller at utstyret er energifritt: prøv å starte og les av trykket',
+    'Fjern restenergi (trykk og væske som er igjen): trykkavlast, tøm og spyl pumpen',
+    'Kontroller at utstyret er energifritt: prøv å starte (den skal ikke starte), sett bryteren tilbake til stopp, og se at trykket er 0 bar',
     'Utfør arbeidet'];
   let valgt = [];
   const pool = document.getElementById('loto-pool'), vl = document.getElementById('loto-valgt'), lsv = document.getElementById('loto-svar');
-  const blandet = STEG.map((s, i) => i).sort((a, b) => ((a * 7 + 3) % 11) - ((b * 7 + 3) % 11));
+  const blandet = STEG.map((s, i) => i);
+  do {
+    for (let i = blandet.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [blandet[i], blandet[j]] = [blandet[j], blandet[i]]; }
+  } while (blandet.every((s, i) => s === i));
   function loto(sjekk) {
     pool.innerHTML = blandet.filter(i => !valgt.includes(i)).map(i => `<button type="button" data-i="${i}">${STEG[i]}</button>`).join('') || '<p class="etikett">Alle stegene er plassert.</p>';
     vl.innerHTML = valgt.map((i, p) => `<li class="${sjekk ? (i === p ? 'r' : 'f') : ''}">${STEG[i]}</li>`).join('');
     if (sjekk) {
       const r = valgt.filter((i, p) => i === p).length;
-      lsv.innerHTML = r === STEG.length ? '<div class="status ok">Helt riktig! Når jobben er ferdig, går du baklengs: fjern verktøy, sett utstyret sammen, fjern låsene og start opp etter prosedyren.</div>'
+      lsv.innerHTML = r === STEG.length ? '<div class="status ok">Helt riktig! Under ser du hva du gjør når jobben er ferdig.</div>'
         : `<div class="status warn">${r} av ${STEG.length} på riktig plass. De røde stegene står feil. Tenk: hva må være på plass før neste steg er trygt?</div>`;
     } else lsv.innerHTML = '';
   }

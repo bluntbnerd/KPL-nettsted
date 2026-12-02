@@ -27,7 +27,7 @@
 .etikettbilde img{width:72px;height:72px}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Sikkerhetsdatablad og eksponering</h1>
@@ -35,7 +35,7 @@
 <p class="ingress">Etiketten er kortversjonen. Sikkerhetsdatabladet er den lange versjonen. Her lærer du å finne fram i det, og hvordan kjemikalier kan skade kroppen.</p>
 
 <h2>Sikkerhetsdatabladet (SDS)</h2>
-<p>Etiketten er kortversjonen. <strong>Sikkerhetsdatabladet</strong> er den lange versjonen. Det skal følge med alle farlige kjemikalier, og det har alltid de samme 16 seksjonene. Når du vet hvor ting står, finner du raskt svar. De røde seksjonene er de du bruker oftest.</p>
+<p><strong>Sikkerhetsdatabladet</strong> skal følge med alle farlige kjemikalier, og det har alltid de samme 16 seksjonene. Når du vet hvor ting står, finner du raskt svar. De røde seksjonene er de du bruker oftest.</p>
 <div class="panel sds" id="sds"></div>
 
 <h2>Stoffkartoteket</h2>
@@ -71,6 +71,11 @@
   <p>Svarene bruker du når du lager risikovurderingen. Se <a href="03-risikovurdering-lab.html">Risikovurdering på skolelaben</a>.</p>
 </div>
 
+<div class="boks advarsel">
+  <div class="boks-tittel">Sikkerhet: databladet viser ikke alt</div>
+  <p>Databladet gjelder stoffet du starter med, ikke stoffene som dannes underveis. Ved elektrolyse av kobber(II)klorid dannes klorgass ved anoden. Klorgass er giftig, så forsøket gjøres i avtrekk. Tenk alltid gjennom hva som kan dannes i forsøket.</p>
+</div>
+
 <div class="boks yrkesboks">
   <h3>I yrket</h3>
   <p><strong>Laboranten</strong> leser sikkerhetsdatabladet før en ny analyse, merker egne løsninger med innhold, konsentrasjon, dato og farepiktogram, og sørger for riktig lagring. <strong>Prosessoperatøren</strong> må kjenne farene ved stoffene i anlegget, for eksempel hvilke gasser som kan lekke ut og hvilke stoffer som ikke må komme i kontakt med hverandre.</p>
@@ -78,14 +83,14 @@
 
 <h2>Test deg selv</h2>
 <div class="quiz">
-  <p>1. Du har fått lut i øyet. Hvilken seksjon i sikkerhetsdatabladet forteller hva du skal gjøre?</p>
+  <p>1. Hvilken seksjon i sikkerhetsdatabladet forteller hva du skal gjøre hvis du får lut i øyet?</p>
   <ul>
     <li>Seksjon 2</li>
     <li data-riktig>Seksjon 4</li>
     <li>Seksjon 8</li>
     <li>Seksjon 13</li>
   </ul>
-  <p class="forklaring">Seksjon 4 er førstehjelpstiltak. Les den før du starter, ikke etter at uhellet har skjedd.</p>
+  <p class="forklaring">Seksjon 4 er førstehjelpstiltak. Les den før du starter. Får du lut i øyet, skyller du med en gang og leser ikke først.</p>
 </div>
 <div class="quiz">
   <p>2. Hva er den vanligste veien kjemikalier tar inn i kroppen på jobb?</p>
@@ -114,8 +119,25 @@
   </ul>
   <p class="forklaring">Stikk og sår er en av de fire opptaksveiene. Gjennom et åpent sår kan stoffet komme rett inn i blodet uten å passere den beskyttende huden.</p>
 </div>
-<details><summary>5. Du skal bruke et nytt løsemiddel og lurer på hvilke hansker du trenger. Hvilken seksjon i sikkerhetsdatabladet leser du?</summary><p>Seksjon 8, eksponeringskontroll og personlig verneutstyr.</p></details>
-<details><summary>6. Hvorfor er langtidseffekter av kjemikalier ekstra lumske?</summary><p>Fordi du ikke merker noe med en gang. Skaden bygger seg opp over tid, og når den oppdages, kan den være varig.</p></details>
+<div class="quiz">
+  <p>5. Du skal bruke et nytt løsemiddel og lurer på hvilke hansker du trenger. Hvilken seksjon i sikkerhetsdatabladet leser du?</p>
+  <ul>
+    <li>Seksjon 2</li>
+    <li>Seksjon 7</li>
+    <li data-riktig>Seksjon 8</li>
+    <li>Seksjon 11</li>
+  </ul>
+  <p class="forklaring">Seksjon 8 handler om eksponeringskontroll og personlig verneutstyr. Der står det hvilken type hanske som tåler stoffet.</p>
+</div>
+<div class="quiz">
+  <p>6. Hvorfor er langtidseffekter av kjemikalier ekstra lumske?</p>
+  <ul>
+    <li>Fordi de alltid er dødelige.</li>
+    <li data-riktig>Fordi du ikke merker noe med en gang, og skaden kan være varig når den oppdages.</li>
+    <li>Fordi de bare kommer av stoffer uten farepiktogram.</li>
+  </ul>
+  <p class="forklaring">Skaden bygger seg opp over måneder eller år. Derfor må du beskytte deg selv om du ikke kjenner noe.</p>
+</div>
 
 <h2>Ordliste</h2>
 <table>
@@ -125,12 +147,14 @@
     <tr><td>stoffkartotek</td><td>Bedriftens oversikt over alle farlige kjemikalier, med oppdaterte sikkerhetsdatablader.</td><td>chemical register</td></tr>
     <tr><td>eksponering</td><td>At du blir utsatt for et stoff, for eksempel ved å puste det inn eller få det på huden.</td><td>exposure</td></tr>
     <tr><td>opptaksvei</td><td>Veien et stoff tar inn i kroppen: innånding, gjennom hud og øyne, svelging eller gjennom stikk og sår.</td><td></td></tr>
-    <tr><td>grenseverdi</td><td>Den høyeste konsentrasjonen av et stoff i luften du kan utsettes for, som regel i gjennomsnitt over 8 timer.</td><td>occupational exposure limit</td></tr>
+    <tr><td>grenseverdi</td><td>Det høyeste nivået av et kjemikalie i luften, eller av støy ved øret, som du kan utsettes for på jobb, som regel regnet som snitt over 8 timer.</td><td>exposure limit value</td></tr>
   </tbody>
 </table>
 
 <h2>Les mer</h2>
 <ul>
+  <li><a href="02-kjemikalier.html">Faremerking av kjemikalier</a>: etiketten, signalord, H- og P-setninger.</li>
+  <li><a href="02-lagring.html">Øv: Lagring av kjemikalier</a>: bruk seksjon 7 og 10.</li>
   <li>Sikkerhetsdatabladene for kjemikaliene på skolelaben. Spør læreren hvor de finnes.</li>
   <li>Arbeidstilsynet (arbeidstilsynet.no) har veiledning om kjemikalier, stoffkartotek og grenseverdier.</li>
 </ul>
@@ -145,7 +169,7 @@
     [4,'Førstehjelpstiltak','Hva du gjør ved innånding, hudkontakt, øyekontakt og svelging. Les denne <em>før</em> noe skjer.',1],
     [5,'Brannslokkingstiltak','Egnede slokkemidler og farlige gasser som kan dannes ved brann.'],
     [6,'Tiltak ved utilsiktet utslipp','Hvordan du håndterer søl og lekkasjer.',1],
-    [7,'Håndtering og oppbevaring','Hvordan stoffet skal brukes og lagres, og hva det ikke må lagres sammen med.',1],
+    [7,'Håndtering og lagring','Hvordan stoffet skal brukes og lagres, og hva det ikke må lagres sammen med.',1],
     [8,'Eksponeringskontroll og personlig verneutstyr','Grenseverdier og riktig verneutstyr: hansker, briller, åndedrettsvern.',1],
     [9,'Fysiske og kjemiske egenskaper','Kokepunkt, flammepunkt, damptrykk, eksplosjonsgrenser, pH med mer.'],
     [10,'Stabilitet og reaktivitet','Hva stoffet reagerer farlig med, og hvilke forhold som må unngås.',1],

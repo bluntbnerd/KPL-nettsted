@@ -18,7 +18,7 @@
 
 <div class="sim" id="ansvar">
   <h2>Hvem har ansvaret?</h2>
-  <p class="hint">Les situasjonen og velg hvem som først og fremst har ansvaret.</p>
+  <p class="hint">Les situasjonen og velg hvem som har denne oppgaven.</p>
   <div class="panel">
     <p id="ans-tekst" style="font-size:19px;font-weight:600;min-height:3em"></p>
     <div class="rad" id="ans-valg"></div>
@@ -32,15 +32,15 @@
 </div>
 
 <h2>Test deg selv</h2>
-<details><summary>1. Arbeidsgiveren skaffer vernebriller, men du lar være å bruke dem. Hvem har gjort feil?</summary><p>Du. Arbeidsgiveren har gjort sin del ved å skaffe vernebrillene og gi opplæring. Å bruke dem er en del av medvirkningsplikten din.</p></details>
+<details><summary>1. Arbeidsgiveren skaffer vernebriller, men du lar være å bruke dem. Hvem har gjort feil?</summary><p>Først og fremst du. Arbeidsgiveren har gjort sin del ved å skaffe vernebrillene og gi opplæring, men skal også følge med på at de blir brukt. Å bruke dem er en del av medvirkningsplikten din.</p></details>
 <details><summary>2. Bedriftshelsetjenesten måler for mye løsemiddel i lufta på laben. Hvem må sørge for at det blir gjort noe med det?</summary><p>Arbeidsgiveren. BHT kartlegger og gir råd, men det er arbeidsgiveren som har ansvaret for å sette i gang tiltak, for eksempel bedre avtrekk.</p></details>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
-    <tr><td>medvirkningsplikt</td><td>Plikten du som arbeidstaker har til å følge rutiner, bruke verneutstyr og si fra om feil og farer.</td><td>duty to cooperate</td></tr>
-    <tr><td>stoffkartotek</td><td>En oversikt over alle farlige kjemikalier i bedriften, med sikkerhetsdatablad for hvert av dem.</td><td>chemical register</td></tr>
+    <tr><td>medvirkningsplikt</td><td>Plikten du som arbeidstaker har til å følge rutiner, bruke verneutstyr, si fra om feil og farer, og avbryte arbeid som er farlig for liv eller helse.</td><td>duty to cooperate</td></tr>
+    <tr><td>stoffkartotek</td><td>Bedriftens oversikt over alle farlige kjemikalier, med oppdaterte sikkerhetsdatablader.</td><td>chemical register</td></tr>
   </tbody>
 </table>
 
@@ -51,9 +51,9 @@
 {
   const ROLLER = ['Arbeidsgiver','Arbeidstaker','Verneombud','AMU','BHT'];
   const S = [
-    ['Sørge for at stoffkartoteket er oppdatert og tilgjengelig for alle.', 'Arbeidsgiver', 'Arbeidsgiveren skal sørge for at det finnes et stoffkartotek med sikkerhetsdatablad for alle farlige kjemikalier.'],
+    ['Sørge for at stoffkartoteket er oppdatert og tilgjengelig for de ansatte og verneombudet.', 'Arbeidsgiver', 'Arbeidsgiveren skal sørge for at det finnes et stoffkartotek med sikkerhetsdatablad for alle farlige kjemikalier.'],
     ['Bruke vernebriller når prosedyren krever det.', 'Arbeidstaker', 'Arbeidsgiveren skaffer vernebrillene, men det er du som har plikt til å bruke dem.'],
-    ['Stanse arbeidet i en tank når det er umiddelbar fare for liv og helse.', 'Verneombud', 'Verneombudet har rett til å stanse farlig arbeid. Du kan også selv avbryte ditt eget arbeid hvis du mener det er farlig.'],
+    ['Stanse arbeidet for kollegene i en tank når det er umiddelbar fare for liv og helse, og lederen ikke rekker å gripe inn.', 'Verneombud', 'Verneombudet har rett til å stanse farlig arbeid. Du kan også selv avbryte ditt eget arbeid hvis du mener det er farlig.'],
     ['Behandle planene for et nytt prosessanlegg før det bygges.', 'AMU', 'AMU skal behandle store endringer som påvirker arbeidsmiljøet, for eksempel nye anlegg og ny teknologi.'],
     ['Måle støy og kjemikalieeksponering og gi råd om tiltak.', 'BHT', 'Bedriftshelsetjenesten har fagkunnskapen til å kartlegge helsefarer og gi råd. Arbeidsgiveren må deretter sette i gang tiltakene.'],
     ['Melde fra om en lekk pakning du oppdager på en pumpe.', 'Arbeidstaker', 'Å melde fra om feil og farer er en del av medvirkningsplikten.'],

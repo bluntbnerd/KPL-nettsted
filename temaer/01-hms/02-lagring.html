@@ -27,7 +27,7 @@
 .etikettbilde img{width:72px;height:72px}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Lagring av kjemikalier</h1>
@@ -35,7 +35,11 @@
 <p class="ingress">Noen kjemikalier reagerer farlig med hverandre. Derfor må du vite hva som kan stå i samme skap.</p>
 
 <h2>Oppbevaring og transport</h2>
-<p>Noen kjemikalier reagerer farlig med hverandre og må lagres adskilt. Seksjon 7 og 10 i sikkerhetsdatabladet forteller hva som gjelder for hvert stoff. Brannfarlige væsker oppbevares i godkjente, ventilerte skap. Gassflasker skal stå sikret og lagres i godt ventilerte rom.</p>
+<p>Seksjon 7 og 10 i sikkerhetsdatabladet forteller hva som må lagres adskilt, og hva som gjelder for hvert stoff. Brannfarlige væsker oppbevares i godkjente, ventilerte skap. Gassflasker skal stå sikret og lagres i godt ventilerte rom.</p>
+<div class="boks advarsel">
+  <div class="boks-tittel">Sikkerhet</div>
+  <p>Gassflasker skal alltid være sikret mot å velte, for eksempel med kjetting eller stropp. Brannfarlige væsker skal stå i godkjent brannskap, ikke på benken eller i en vanlig hylle. Sett aldri et kjemikalie på en ny plass før du har sjekket hva det står sammen med.</p>
+</div>
 <p>Når farlig gods transporteres på vei, gjelder regelverket <strong>ADR</strong>. Det oransje skiltet på tankbiler viser <em>farenummer</em> (øverst) og <em>UN-nummer</em> (nederst), slik at nødetatene vet hva lasten er.</p>
 
 <div class="sim">
@@ -50,15 +54,15 @@
 </div>
 
 <h2>Test deg selv</h2>
-<details><summary>1. Hvorfor må brannfarlige væsker og oksiderende stoffer lagres adskilt?</summary><p>Oksiderende stoffer gir fra seg oksygen. Kommer de i kontakt med brennbart materiale, kan det starte en brann, eller en brann kan bli mye kraftigere.</p></details>
-<details><summary>2. Hvilke to seksjoner i sikkerhetsdatabladet sjekker du før du bestemmer hvor et nytt kjemikalie skal stå?</summary><p>Seksjon 7 (håndtering og oppbevaring) og seksjon 10 (stabilitet og reaktivitet).</p></details>
+<details><summary>1. Hvorfor må brannfarlige væsker og oksiderende stoffer lagres adskilt?</summary><p>Oksiderende stoffer kan få andre stoffer til å brenne, som regel ved å gi fra seg oksygen. Kommer de i kontakt med brennbart materiale, kan det starte en brann, eller en brann kan bli mye kraftigere.</p></details>
+<details><summary>2. Hvilke to seksjoner i sikkerhetsdatabladet sjekker du før du bestemmer hvor et nytt kjemikalie skal stå?</summary><p>Seksjon 7 (håndtering og lagring) og seksjon 10 (stabilitet og reaktivitet).</p></details>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
     <tr><td>ADR</td><td>Regelverket for transport av farlig gods på vei. Det oransje skiltet på tankbiler viser farenummer og UN-nummer.</td><td>ADR</td></tr>
-    <tr><td>UN-nummer</td><td>Et firesifret nummer som viser hvilket farlig stoff som transporteres.</td><td>UN number</td></tr>
+    <tr><td>UN-nummer</td><td>Et firesifret nummer som viser hvilket farlig stoff, eller hvilken gruppe av stoffer, som transporteres. UN 1993 er for eksempel brannfarlig væske som ikke er nevnt med navn.</td><td>UN number</td></tr>
   </tbody>
 </table>
 
@@ -79,11 +83,11 @@
     '0-3':[1,'Bør holdes adskilt. Brannfarlige væsker skal stå i et eget, godkjent brannskap.'],
     '0-4':[1,'Med forbehold. Mange giftige stoffer er også brannfarlige. Følg seksjon 7 i sikkerhetsdatabladet.'],
     '0-5':[2,'Nei. Gassflasker skal ha egen sikret plass, og en brann kan få flasken til å eksplodere.'],
-    '1-2':[1,'Med forbehold. Noen kombinasjoner er trygge, andre ikke. Sjekk seksjon 10.'],
+    '1-2':[2,'Nei. Mange oksidasjonsmidler reagerer farlig med syrer. Hypokloritt og syre gir for eksempel giftig klorgass.'],
     '1-3':[1,'Med forbehold. Sjekk seksjon 10. Mange oksidasjonsmidler må lagres helt for seg selv.'],
     '1-4':[2,'Nei. Kan gi farlige reaksjoner. Oksiderende stoffer lagres for seg selv.'],
     '1-5':[1,'Gassflasker lagres adskilt og sikret. Oksygenflasker skal ikke stå sammen med brennbare gasser.'],
-    '2-3':[2,'Nei. Syrer og baser reagerer kraftig og utvikler varme. Lagres i hvert sitt skap eller hver sin oppsamlingskar.'],
+    '2-3':[2,'Nei. Syrer og baser reagerer kraftig og utvikler varme. Lagres i hvert sitt skap eller hvert sitt oppsamlingskar.'],
     '2-4':[2,'Nei. Syrer kan frigjøre svært giftige gasser fra enkelte giftige stoffer, for eksempel blåsyre fra cyanider.'],
     '2-5':[1,'Bør holdes adskilt. Syredamp kan tære på ventiler og flasker.'],
     '3-4':[1,'Med forbehold. Sjekk seksjon 10 for hvert stoff.'],
@@ -95,7 +99,11 @@
   s1.innerHTML = opt; s2.innerHTML = opt; s2.value = 1;
   const sjekk = () => {
     const a = Math.min(+s1.value, +s2.value), b = Math.max(+s1.value, +s2.value);
-    const r = a === b ? [0, 'Ja, stoffer i samme gruppe kan som regel lagres sammen. Sjekk likevel seksjon 10. Det finnes unntak.'] : R[a + '-' + b];
+    const SAMME = {
+      2: [1, 'Med forbehold. Syrer kan som regel stå sammen, men salpetersyre (oksiderende) skal ikke stå sammen med organiske syrer som eddiksyre.'],
+      5: [1, 'Med forbehold. Brennbare gasser og oksygen (og andre oksiderende gasser) skal lagres adskilt.']
+    };
+    const r = a === b ? (SAMME[a] || [0, 'Ja, stoffer i samme gruppe kan som regel lagres sammen. Sjekk likevel seksjon 10. Det finnes unntak.']) : R[a + '-' + b];
     const kl = ['ok','warn','bad'][r[0]], tit = ['Ja','Med forbehold','Nei'][r[0]];
     out.innerHTML = `<div class="status ${kl}">${tit}</div><p style="margin:8px 0 0">${r[1]}</p>`;
   };

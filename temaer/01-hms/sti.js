@@ -16,10 +16,10 @@ KPL.sti("01-hms", [
     { fil: "01-internkontroll.html", tittel: "Internkontroll", meny: "Internkontroll", status: "utkast" }
   ]},
   { emne: "Kjemikaliesikkerhet", beskrivelse: "Faremerking, sikkerhetsdatablad og lagring", ikon: "bilder/ghs02.png", sider: [
-    { fil: "02-kjemikalier.html", tittel: "Faremerking av kjemikalier", meny: "Faremerking", status: "utkast" },
-    { fil: "02-farepiktogrammer.html", tittel: "Øv: Farepiktogrammene", meny: "Piktogrammer", status: "utkast" },
-    { fil: "02-sikkerhetsdatablad.html", tittel: "Sikkerhetsdatablad og eksponering", meny: "Datablad", status: "utkast" },
-    { fil: "02-lagring.html", tittel: "Øv: Lagring av kjemikalier", meny: "Lagring", status: "utkast" }
+    { fil: "02-kjemikalier.html", tittel: "Faremerking av kjemikalier", meny: "Faremerking", status: "ferdig" },
+    { fil: "02-farepiktogrammer.html", tittel: "Øv: Farepiktogrammene", meny: "Piktogrammer", status: "ferdig" },
+    { fil: "02-sikkerhetsdatablad.html", tittel: "Sikkerhetsdatablad og eksponering", meny: "Datablad", status: "ferdig" },
+    { fil: "02-lagring.html", tittel: "Øv: Lagring av kjemikalier", meny: "Lagring", status: "ferdig" }
   ]},
   { emne: "Risikovurdering", beskrivelse: "Risikomatrise, tiltakshierarkiet og skjemaet for skolelaben", ikon: "bilder/ikon-risiko.svg", sider: [
     { fil: "03-risiko.html", tittel: "Fare og risiko", meny: "Fare og risiko", status: "utkast" },
@@ -55,10 +55,10 @@ KPL.sti("01-hms", [
     { fil: "06-barrierer.html", tittel: "Øv: Sveitserostmodellen", meny: "Barrierer", status: "utkast" }
   ]},
   { emne: "Fysisk og psykososialt arbeidsmiljø", beskrivelse: "Støy, ergonomi, skiftarbeid og samarbeid", ikon: "bilder/ikon-horsel.svg", sider: [
-    { fil: "07-arbeidsmiljo.html", tittel: "Støy og hørsel", meny: "Støy", status: "utkast" },
-    { fil: "07-stoykalkulator.html", tittel: "Øv: Støykalkulatoren", meny: "Støykalkulatoren", status: "utkast" },
-    { fil: "07-kropp-og-skift.html", tittel: "Ergonomi, inneklima og skiftarbeid", meny: "Kropp og skift", status: "utkast" },
-    { fil: "07-psykososialt.html", tittel: "Psykososialt arbeidsmiljø", meny: "Psykososialt", status: "utkast" }
+    { fil: "07-arbeidsmiljo.html", tittel: "Støy og hørsel", meny: "Støy", status: "ferdig" },
+    { fil: "07-stoykalkulator.html", tittel: "Øv: Støykalkulatoren", meny: "Støykalkulatoren", status: "ferdig" },
+    { fil: "07-kropp-og-skift.html", tittel: "Ergonomi, inneklima og skiftarbeid", meny: "Kropp og skift", status: "ferdig" },
+    { fil: "07-psykososialt.html", tittel: "Psykososialt arbeidsmiljø", meny: "Psykososialt", status: "ferdig" }
   ]},
   { emne: "Ytre miljø og avfall", beskrivelse: "Utslipp, farlig avfall og grønn kjemi", ikon: "bilder/ghs09.png", sider: [
     { fil: "08-ytre-miljo.html", tittel: "Utslipp og miljøprøver", meny: "Utslipp", status: "utkast" },

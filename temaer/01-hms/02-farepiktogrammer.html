@@ -27,7 +27,7 @@
 .etikettbilde img{width:72px;height:72px}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Farepiktogrammene</h1>
@@ -43,7 +43,7 @@
 
 <h2>Test deg selv</h2>
 <details><summary>1. Lukk øynene og prøv å nevne alle de ni farepiktogrammene. Hvor mange klarte du?</summary><p>Eksplosjonsfarlig, brannfarlig, oksiderende, gass under trykk, etsende, akutt giftig, helsefare, kronisk helsefare og miljøfare.</p></details>
-<details><summary>2. Hva er forskjellen på piktogrammet for akutt giftig (hodeskalle) og kronisk helsefare (person med stjerne)?</summary><p>Akutt giftig betyr at stoffet kan gi alvorlig skade raskt, selv i små mengder. Kronisk helsefare betyr at skaden kommer etter lang tid, for eksempel kreft eller skade på arvestoffet.</p></details>
+<details><summary>2. Hva er forskjellen på piktogrammet for akutt giftig (hodeskalle) og kronisk helsefare (person med stjerne)?</summary><p>Akutt giftig betyr at stoffet kan gi alvorlig skade raskt, selv i små mengder. Kronisk helsefare betyr at stoffet gir alvorlige og ofte varige skader, for eksempel kreft eller skade på arvestoffet. Skaden viser seg ofte først etter lang tid.</p></details>
 <details><summary>3. Hvilke to piktogrammer kan du vente å finne på en flaske med konsentrert saltsyre?</summary><p>Etsende (GHS05) og ofte helsefare (GHS07), fordi damp fra konsentrert saltsyre irriterer luftveiene. Sjekk alltid etiketten og databladet.</p></details>
 
 <h2>Ordliste</h2>
@@ -51,13 +51,14 @@
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
     <tr><td>etsende</td><td>Et stoff som ødelegger hud, øyne eller metall ved kontakt.</td><td>corrosive</td></tr>
-    <tr><td>oksiderende</td><td>Et stoff som gir fra seg oksygen og kan starte eller forsterke en brann.</td><td>oxidising</td></tr>
+    <tr><td>oksiderende</td><td>Et stoff som kan få andre stoffer til å brenne, som regel ved å gi fra seg oksygen. Det kan starte eller forsterke en brann.</td><td>oxidising</td></tr>
   </tbody>
 </table>
 
 <h2>Les mer</h2>
 <ul>
   <li><a href="02-kjemikalier.html">Faremerking av kjemikalier</a>: signalord, H- og P-setninger.</li>
+  <li><a href="02-sikkerhetsdatablad.html">Sikkerhetsdatablad og eksponering</a>: seksjon 2 viser hvilke piktogrammer et stoff har.</li>
 </ul>
 <p><small>Om kildene: Teksten, eksemplene og figurene på denne siden er laget for dette nettstedet. Siden bygger på undervisningsopplegg i kjemiprosess- og laboratoriefag ved Sauda vgs, som er utarbeidet med utgangspunkt i blant annet <em>Kjemien stemmer</em>, <em>Laboranten</em> og åpne nettkilder.</small></p>
 </main>
@@ -67,12 +68,12 @@
   const P = [
     {k:'GHS01', n:'Eksplosjonsfarlig', b:'Kjemikalier og gjenstander som kan eksplodere hvis de utsettes for slag, friksjon, gnister eller varme.', e:'Enkelte organiske peroksider, nitroglyserin, pikrinsyre (tørr).'},
     {k:'GHS02', n:'Brannfarlig', b:'Kjemikalier som er brannfarlige og kan brenne voldsomt ved antenning eller oppvarming. Enkelte utvikler brannfarlig gass i kontakt med vann, eller selvantenner i luft.', e:'Aceton, etanol, heptan, hydrogen, propan.'},
-    {k:'GHS03', n:'Oksiderende', b:'Kjemikalier som gir fra seg oksygen og kan starte en brann eller gjøre en brann kraftigere.', e:'Hydrogenperoksid (konsentrert), kaliumpermanganat, konsentrert salpetersyre, oksygen.'},
+    {k:'GHS03', n:'Oksiderende', b:'Kjemikalier som, som regel ved å gi fra seg oksygen, kan starte en brann eller gjøre en brann kraftigere.', e:'Hydrogenperoksid (konsentrert), kaliumpermanganat, konsentrert salpetersyre, oksygen.'},
     {k:'GHS04', n:'Gass under trykk', b:'Gass i en trykkbeholder, eller flytende gass ved svært lav temperatur. Beholderen kan eksplodere ved oppvarming, og nedkjølt gass kan gi frostskader.', e:'Nitrogen, argon, karbondioksid og oksygen på flaske.'},
-    {k:'GHS05', n:'Etsende', b:'Gir etseskader på hud og alvorlige øyeskader. Brukes også for kjemikalier som tærer på metall.', e:'Saltsyre, svovelsyre, natriumhydroksid (lut), konsentrert ammoniakk.'},
+    {k:'GHS05', n:'Etsende', b:'Gir etseskader på hud og alvorlige øyeskader. Brukes også for kjemikalier som tærer på metall.', e:'Konsentrert saltsyre, konsentrert svovelsyre, natriumhydroksid (lut), konsentrert ammoniakk.'},
     {k:'GHS06', n:'Akutt giftig', b:'Kan gi livstruende skader ved svelging, hudkontakt eller innånding, selv i små mengder.', e:'Metanol, hydrogensulfid, kaliumcyanid.'},
-    {k:'GHS07', n:'Helsefare', b:'Farlig ved innånding, hudkontakt eller svelging. Brukes også for kjemikalier som irriterer hud, øyne eller luftveier, eller gir allergi ved hudkontakt, døsighet eller svimmelhet.', e:'Isopropanol, fortynnet eddiksyre.'},
-    {k:'GHS08', n:'Kronisk helsefare', b:'Kan gi langvarige helseskader, for eksempel kreft, skade på arvestoffet eller nedsatt forplantningsevne. Brukes også for stoffer som gir allergi ved innånding eller kan gi kjemisk lungebetennelse.', e:'Benzen, formaldehyd, metanol (skader synsnerven).'},
+    {k:'GHS07', n:'Helsefare', b:'Farlig ved innånding, hudkontakt eller svelging. Brukes også for kjemikalier som irriterer hud, øyne eller luftveier, eller gir allergi ved hudkontakt, døsighet eller svimmelhet.', e:'Isopropanol (også brannfarlig), eddiksyre (10–25 %).'},
+    {k:'GHS08', n:'Kronisk helsefare', b:'Kan gi alvorlige og ofte varige helseskader: kreft, skade på arvestoffet, nedsatt forplantningsevne eller skade på organer, noen ganger etter én eneste eksponering. Brukes også for stoffer som gir allergi ved innånding, og for væsker som kan gi kjemisk lungebetennelse hvis de kommer ned i lungene.', e:'Benzen, formaldehyd, metanol (skader synsnerven).'},
     {k:'GHS09', n:'Miljøfare', b:'Giftig for livet i vann, på kort eller lang sikt. Skal håndteres slik at det ikke skader miljøet, verken ved bruk eller som avfall.', e:'Kobbersulfat, mange tungmetallforbindelser, noen løsemidler.'}
   ].map(p => ({...p, s: I(p.k)}));
   const g = document.getElementById('picto'), info = document.getElementById('p-info');

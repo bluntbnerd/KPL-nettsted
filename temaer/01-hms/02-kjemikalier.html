@@ -27,7 +27,7 @@
 .etikettbilde img{width:72px;height:72px}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Faremerking av kjemikalier</h1>
@@ -35,18 +35,20 @@
 <p class="ingress">Før du åpner en flaske eller starter en pumpe, må du vite hva stoffet kan gjøre med deg. Den første informasjonen du får, står på etiketten.</p>
 
 <h2>Faremerking etter CLP</h2>
-<p><strong>CLP</strong> er regelverket som bestemmer hvordan farlige kjemikalier skal klassifiseres og merkes i EU og Norge. Alle som selger et farlig kjemikalie, må merke emballasjen med en etikett. Den inneholder alltid:</p>
-<div class="etikettbilde" aria-label="Eksempel på etikett">
-  <img src="bilder/ghs02.png" alt="Farepiktogram: brannfarlig">
-  <div><strong style="font-size:18px">ACETON</strong> · Eksempel på etikett<br>
+<p><strong>CLP</strong> er regelverket som bestemmer hvordan farlige kjemikalier skal klassifiseres og merkes i EU og Norge. Alle som selger et farlig kjemikalie, må merke emballasjen med en etikett. Under ser du et utdrag av etiketten på en flaske aceton.</p>
+<div class="etikettbilde" aria-label="Utdrag av etikett for aceton">
+  <div><img src="bilder/ghs02.png" alt="Farepiktogram: brannfarlig"><br><img src="bilder/ghs07.png" alt="Farepiktogram: helsefare"></div>
+  <div><strong style="font-size:18px">ACETON</strong> · Utdrag av etikett<br>
   <strong>Signalord: FARE</strong><br>
   H225 Meget brannfarlig væske og damp.<br>
+  H319 Gir alvorlig øyeirritasjon.<br>
+  H336 Kan forårsake døsighet eller svimmelhet.<br>
   P210 Holdes vekk fra varme, varme overflater, gnister, åpen flamme og andre antennelseskilder. Røyking forbudt.<br>
   <span style="color:#555">Leverandør: navn, adresse og telefonnummer</span></div>
 </div>
-<p style="margin-top:14px">Etiketten forteller deg dette:</p>
+<p style="margin-top:14px">Etiketten forteller deg som regel dette (noen svake farer har verken piktogram eller signalord):</p>
 <ul>
-  <li><strong>Farepiktogram:</strong> et rødt rutersymbol som viser hvilken type fare stoffet har.</li>
+  <li><strong>Farepiktogram:</strong> et svart symbol i en rød ruter som viser hvilken type fare stoffet har.</li>
   <li><strong>Signalord:</strong> <em>Fare</em> brukes for de alvorligste farene, <em>Advarsel</em> for de mindre alvorlige.</li>
   <li><strong>H-setninger</strong> (fareutsagn) beskriver faren, for eksempel H314 «Gir alvorlige etseskader på hud og øyne».</li>
   <li><strong>P-setninger</strong> (sikkerhetssetninger) sier hva du skal gjøre, for eksempel P280 «Benytt vernehansker/verneklær/vernebriller/ansiktsskjerm».</li>
@@ -54,15 +56,15 @@
 
 <div class="boks tips">
   <div class="boks-tittel">Slik leser du koden</div>
-  <p>Tallet i en H-setning forteller hvilken type fare det gjelder: <strong>H2xx</strong> er fysiske farer (for eksempel brann og eksplosjon), <strong>H3xx</strong> er helsefarer og <strong>H4xx</strong> er miljøfarer. P-setningene følger samme tankegang: <strong>P2xx</strong> handler om forebygging, <strong>P3xx</strong> om hva du gjør ved uhell, <strong>P4xx</strong> om lagring og <strong>P5xx</strong> om avfall.</p>
+  <p>Tallet i en H-setning forteller hvilken type fare det gjelder: <strong>H2xx</strong> er fysiske farer (for eksempel brann og eksplosjon), <strong>H3xx</strong> er helsefarer og <strong>H4xx</strong> er miljøfarer. P-setningene følger samme tankegang: <strong>P1xx</strong> er generelle råd, <strong>P2xx</strong> handler om forebygging, <strong>P3xx</strong> om hva du gjør ved uhell, <strong>P4xx</strong> om lagring og <strong>P5xx</strong> om avfall.</p>
 </div>
 
 <div class="boks advarsel">
   <div class="boks-tittel">Sikkerhet</div>
-  <p>Faren avhenger av konsentrasjonen. Konsentrert natriumhydroksid er etsende (H314), mens en fortynnet løsning på 0,1 mol/L ikke trenger faremerking. Når du lager en løsning selv, skal du merke flasken med innhold, konsentrasjon, dato og farepiktogram hvis løsningen er farlig.</p>
+  <p>Faren avhenger av konsentrasjonen. Konsentrert natriumhydroksid er etsende (H314), mens en fortynnet løsning på 0,1 mol/L ikke regnes som etsende på huden. Den kan likevel være merket H290 «Kan være etsende for metaller». Når du lager en løsning selv, skal du merke flasken med innhold, konsentrasjon, dato, hvem som har laget den og farepiktogram hvis løsningen er farlig.</p>
 </div>
 
-<p>På neste side kan du utforske alle de ni farepiktogrammene.</p>
+<p>På <a href="02-farepiktogrammer.html">neste side</a> kan du utforske alle de ni farepiktogrammene.</p>
 
 <h2>Test deg selv</h2>
 <div class="quiz">
@@ -92,14 +94,31 @@
   </ul>
   <p class="forklaring">P-setninger (sikkerhetssetninger) sier hva du skal gjøre. De to andre beskriver en fare og er H-setninger.</p>
 </div>
-<details><summary>4. Hva er forskjellen på en H-setning og en P-setning?</summary><p>H-setningen beskriver faren, altså hva stoffet kan gjøre. P-setningen sier hva du skal gjøre for å beskytte deg: forholdsregler, førstehjelp, lagring og avfall.</p></details>
+<div class="quiz">
+  <p>4. Hva er forskjellen på en H-setning og en P-setning?</p>
+  <ul>
+    <li>H-setningen gjelder helse, P-setningen gjelder produktet.</li>
+    <li data-riktig>H-setningen beskriver faren. P-setningen sier hva du skal gjøre for å beskytte deg.</li>
+    <li>H-setningen står på etiketten, P-setningen står bare i sikkerhetsdatabladet.</li>
+  </ul>
+  <p class="forklaring">H-setningen sier hva stoffet kan gjøre. P-setningen gir forholdsregler, førstehjelp, lagring og avfall. Begge står både på etiketten og i sikkerhetsdatabladet.</p>
+</div>
+<div class="quiz">
+  <p>5. En etikett har koden H410. Hva slags fare er det?</p>
+  <ul>
+    <li>Fysisk fare, for eksempel brann</li>
+    <li>Helsefare</li>
+    <li data-riktig>Miljøfare</li>
+  </ul>
+  <p class="forklaring">H4xx er miljøfarer. H410 betyr «Meget giftig, med langtidsvirkning, for liv i vann».</p>
+</div>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
     <tr><td>CLP</td><td>EU-regelverket som bestemmer hvordan farlige kjemikalier skal klassifiseres og merkes. Det gjelder også i Norge.</td><td>CLP Regulation</td></tr>
-    <tr><td>farepiktogram</td><td>Et rødt rutersymbol på etiketten som viser hvilken type fare et kjemikalie har.</td><td>hazard pictogram</td></tr>
+    <tr><td>farepiktogram</td><td>Et svart symbol i en rød ruter på etiketten som viser hvilken type fare et kjemikalie har.</td><td>hazard pictogram</td></tr>
     <tr><td>signalord</td><td>Ordet «Fare» eller «Advarsel» på etiketten. Det viser hvor alvorlig faren er.</td><td>signal word</td></tr>
     <tr><td>H-setning</td><td>En standard setning med kode som beskriver faren ved et kjemikalie, for eksempel H225.</td><td>hazard statement</td></tr>
     <tr><td>P-setning</td><td>En standard setning med kode som sier hvordan du skal beskytte deg, for eksempel P280.</td><td>precautionary statement</td></tr>
