@@ -190,8 +190,8 @@
           ? { tittel: s.tittel, meny: s.meny, type: "planlagt" }
           : { tittel: s.tittel, meny: s.meny, fil: b + s.fil, type: "fagstoff", sidetype: s.fordypning ? "fordypning" : gjettType(s), utkast: s.status === "utkast", fordypning: !!s.fordypning };
       });
-      // Fordypningssider (ekstrastoff utenfor hovedstien) står nederst i emnet
-      sider = sider.filter(function (s) { return !s.fordypning; }).concat(sider.filter(function (s) { return s.fordypning; }));
+      // Fordypningssider står der de er plassert i sti.js, rett etter siden de bygger på
+      // (bestemt av kjemilæreren 3.12.2026; før ble de samlet nederst i emnet)
       // Nummerering som «2A» vises ikke for elevene
       var navn = g.emne ? g.emne.replace(/^\s*\d+\s*[A-Za-zÆØÅæøå]?\s*[.:–-]?\s+/, "") : g.emne;
       return { navn: navn, vurdering: g.vurdering, sider: sider };
@@ -499,6 +499,53 @@
   }
 
   // ---------- Forrige / Neste og «Merk som ferdig» ----------
+  // ---------- Fordypning: boks nederst på siden den bygger på, og vei tilbake ----------
+  // En fordypningsside står i sti.js rett etter hovedsiden den bygger på.
+  function byggFordypningslenker() {
+    if (!TEMA || erOppslag(TEMA)) return;
+    emner(TEMA).forEach(function (e) {
+      var sider = e.sider.filter(function (s) { return s.fil; });
+      sider.forEach(function (s, n) {
+        if (s.fil !== HER) return;
+        if (!s.fordypning) {
+          // Hovedside: vis fordypningene som følger rett etter den
+          var ekstra = [];
+          for (var m = n + 1; m < sider.length && sider[m].fordypning; m++) ekstra.push(sider[m]);
+          if (!ekstra.length) return;
+          var boks = lag("div", "boks fordypning-boks");
+          boks.appendChild(lag("div", "boks-tittel", "Vil du vite mer? Fordypning"));
+          var ul = lag("ul");
+          ekstra.forEach(function (x) { var li = lag("li"); li.appendChild(lenke(x.fil, x.tittel)); ul.appendChild(li); });
+          boks.appendChild(ul);
+          boks.appendChild(lag("p", "fordypning-merk", "Frivillig ekstrastoff. Det kommer ikke på «Hva kan du nå?»."));
+          main.appendChild(boks);
+        } else {
+          // Fordypningsside: vei tilbake til hovedsiden den bygger på
+          var forelder = null;
+          for (var p = n - 1; p >= 0; p--) if (!sider[p].fordypning) { forelder = sider[p]; break; }
+          var neste = null;
+          for (var q = n + 1; q < sider.length; q++) if (!sider[q].fordypning) { neste = sider[q]; break; }
+          var nav = lag("nav", "bla fordypning-bla");
+          if (forelder) {
+            var a = lenke(forelder.fil, "", "bla-forrige");
+            a.innerHTML = "<small>← Tilbake til</small>";
+            a.appendChild(lag("span", "", forelder.tittel));
+            nav.appendChild(a);
+          }
+          if (neste) {
+            var b = lenke(neste.fil, "", "bla-neste");
+            b.innerHTML = "<small>Videre i læringsstien →</small>";
+            b.appendChild(lag("span", "", neste.tittel));
+            nav.appendChild(b);
+          }
+          var felt = lag("div", "slutt-felt");
+          felt.appendChild(nav);
+          main.appendChild(felt);
+        }
+      });
+    });
+  }
+
   function byggBla() {
     if (!TEMA) return;
     var liste = steg(TEMA);
@@ -1381,7 +1428,7 @@
     byggOrdtestTips();
     byggUndertemakort();
     if (!erForside) byggForstorr();
-    if (!erForside) { byggSidemeny(); byggBla(); byggToc(); }
+    if (!erForside) { byggSidemeny(); byggFordypningslenker(); byggBla(); byggToc(); }
     byggTemakort();
     byggNaa();
   });

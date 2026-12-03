@@ -1043,6 +1043,15 @@ figure.forstorret { max-width: none !important; flex: none !important; position:
 figure.forstorret svg, figure.forstorret canvas, figure.forstorret video { width: 100% !important; max-width: none !important; height: auto !important; }
 figure.forstorret iframe { width: 100% !important; max-width: none !important; }
 figure.forstorret div:has(svg, canvas) { max-width: none !important; width: 100%; }
+/* Oppsett inne i figuren med tegning til venstre og forklaring til høyre: forklaringen legger seg under */
+figure.forstorret div:has(> * svg, > * canvas) { display: block !important; }
+figure.forstorret div:has(> * svg, > * canvas) > * { margin-top: .6em; }
 .har-forstorret { display: block !important; }
 .har-forstorret > * { max-width: 760px; }
 .har-forstorret > figure.forstorret { max-width: none; }
+
+/* Fordypning: boks nederst på hovedsiden, rett over Forrige/Neste */
+.fordypning-boks { border-left-color: var(--tema); background: var(--tema-lys); margin-top: 2em; }
+.fordypning-boks ul { margin: .3em 0 .2em; padding-left: 1.2em; }
+.fordypning-boks li { font-weight: 600; }
+.fordypning-merk { font-size: .85rem; color: var(--dempet); margin: .2em 0 0; }
