@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batteriet – KPL</title>
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/stil.css">
+  <script src="../../assets/meny.js" defer></script>
+</head>
+<body data-status="utkast">
+<main>
+
+<h1>Batteriet – et galvanisk element i lomma</h1>
+<div class="merker"><span class="fag">KT</span> <span class="fag">ADK</span> <strong>Kompetansemål:</strong> KT3, KT4, ADK1</div>
+
+<p class="ingress">Et batteri virker på samme måte som sink-kobber-elementet du har sett på. Det har en anode, en katode, noe som leder ioner, og en ytre krets der elektronene går. Forskjellen er at alt er pakket tett sammen, uten væske som kan renne ut.</p>
+
+<h2>Fra begerglass til batteri</h2>
+<p>På siden om <a href="galvanisk-element.html">galvanisk element</a> hadde du to begerglass, to metallplater og en saltbro. Det er upraktisk å ha med seg. I et batteri har hver del fått en ny form:</p>
+
+<table>
+  <thead><tr><th>Del</th><th>Sink-kobber-elementet</th><th>Alkalisk batteri (AA)</th></tr></thead>
+  <tbody>
+    <tr><td>Anode (−), her skjer oksidasjonen</td><td>sinkplate</td><td>sinkpulver i en gelé</td></tr>
+    <tr><td>Katode (+), her skjer reduksjonen</td><td>kobberplate i Cu<sup>2+</sup>-løsning</td><td>mangandioksid (MnO<sub>2</sub>)</td></tr>
+    <tr><td>Elektrolytt (leder ioner)</td><td>sinksulfat- og kobbersulfatløsning</td><td>kaliumhydroksid (KOH) i en gelé</td></tr>
+    <tr><td>Skiller anode og katode, men slipper ioner gjennom</td><td>saltbro</td><td>separator (et tynt, porøst lag)</td></tr>
+    <tr><td>Ytre krets</td><td>ledning med lampe</td><td>lommelykten eller fjernkontrollen</td></tr>
+  </tbody>
+</table>
+
+<h2>Inne i et alkalisk batteri</h2>
+
+<figure>
+  <svg viewBox="0 0 560 330" width="560" role="img" aria-labelledby="bat1" style="max-width:100%">
+    <title id="bat1">Snitt gjennom et alkalisk AA-batteri. Ytterst en stålkapsel som er plusspolen. Innenfor et lag med mangandioksid, katoden. Så en tynn separator. I midten sinkpulver i gelé med kaliumhydroksid, anoden, med en messingstift som leder elektronene ned til minuspolen i bunnen.</title>
+    <rect x="200" y="12" width="40" height="14" rx="3" fill="#9aa3ad"/>
+    <rect x="140" y="26" width="160" height="280" rx="10" fill="#9aa3ad"/>
+    <rect x="150" y="34" width="140" height="262" rx="6" fill="#3d3d3d"/>
+    <rect x="182" y="46" width="76" height="238" fill="#f2f2f2"/>
+    <rect x="186" y="50" width="68" height="230" fill="#c9d3dc"/>
+    <rect x="216" y="80" width="8" height="216" fill="#d4a017"/>
+    <rect x="160" y="300" width="120" height="10" fill="#555"/>
+    <text x="220" y="10" text-anchor="middle" font-size="16" font-weight="bold">+</text>
+    <text x="220" y="328" text-anchor="middle" font-size="18" font-weight="bold">−</text>
+    <g font-size="13">
+      <line x1="300" y1="60" x2="330" y2="60" stroke="#333"/><text x="336" y="64">stålkapsel = plusspol (+)</text>
+      <line x1="282" y1="110" x2="330" y2="110" stroke="#333"/><text x="336" y="106">mangandioksid (MnO₂)</text><text x="336" y="122">= katode: reduksjon</text>
+      <line x1="257" y1="160" x2="330" y2="160" stroke="#333"/><text x="336" y="164">separator: slipper ioner gjennom</text>
+      <line x1="240" y1="210" x2="330" y2="210" stroke="#333"/><text x="336" y="206">sinkpulver i KOH-gelé</text><text x="336" y="222">= anode: oksidasjon</text>
+      <line x1="224" y1="258" x2="330" y2="258" stroke="#333"/><text x="336" y="262">messingstift samler elektronene</text>
+      <line x1="280" y1="305" x2="330" y2="305" stroke="#333"/><text x="336" y="309">bunnplate = minuspol (−)</text>
+    </g>
+  </svg>
+  <figcaption>Figur: Snitt gjennom et alkalisk AA-batteri (forenklet). Sinken i midten er anoden. Mangandioksidet langs kapselen er katoden. Elektronene går ut i bunnen (−), gjennom apparatet og inn igjen på toppen (+).</figcaption>
+</figure>
+
+<p>Når batteriet er koblet til en lampe, skjer dette:</p>
+<ul>
+  <li>Ved anoden blir sink <strong>oksidert</strong> og gir fra seg elektroner: \( \ce{Zn + 2OH- -> ZnO + H2O + 2e-} \)</li>
+  <li>Elektronene går gjennom lampen til katoden.</li>
+  <li>Ved katoden blir mangandioksid <strong>redusert</strong>: \( \ce{2MnO2 + H2O + 2e- -> Mn2O3 + 2OH-} \)</li>
+  <li>Hydroksidioner (OH<sup>−</sup>) vandrer gjennom separatoren fra katoden til anoden. De gjør samme jobb som ionene i saltbroen.</li>
+</ul>
+<p>Batteriet er tomt når det meste av sinken er brukt opp. Spenningen er ca. 1,5 V, uansett om batteriet er lite (AAA) eller stort (D). Et stort batteri har mer sink og varer lenger, men gir samme spenning.</p>
+
+<h2>Flere celler gir høyere spenning</h2>
+<p>Én enhet med anode, katode og elektrolytt kalles en <strong>battericelle</strong>. Kobler du cellene etter hverandre (i serie), legges spenningene sammen:</p>
+<ul>
+  <li>Et 9 V-batteri har seks celler à 1,5 V inni seg.</li>
+  <li>Et bilbatteri (blybatteri) har seks celler à ca. 2 V og gir 12 V.</li>
+  <li>To AA-batterier i en lommelykt gir 2 · 1,5 V = 3 V.</li>
+</ul>
+
+<h2>Oppladbare batterier: galvanisk element og elektrolyse</h2>
+<p>I et vanlig alkalisk batteri går reaksjonen bare én vei. Et <strong>oppladbart batteri</strong> er laget slik at reaksjonen kan kjøres baklengs.</p>
+<ul>
+  <li><strong>Når batteriet gir strøm</strong>, går reaksjonen av seg selv. Batteriet er et galvanisk element.</li>
+  <li><strong>Når du lader</strong>, presser laderen elektronene motsatt vei. Reaksjonen går baklengs. Det er en <a href="elektrolyse.html">elektrolyse</a>.</li>
+</ul>
+<p>I et <strong>litium-ion-batteri</strong>, som i mobiltelefoner og elbiler, vandrer litiumioner (Li<sup>+</sup>) fram og tilbake mellom to elektroder. Under bruk går de fra grafitt ved minuspolen til et metalloksid ved plusspolen. Under lading går de tilbake til grafitten.</p>
+
+<div class="boks eksempel">
+  <div class="boks-tittel">Eksempel: Hvor mange celler?</div>
+  <p>En el-sparkesykkel har et batteri på 36 V. Hver litium-ion-celle gir ca. 3,6 V. Hvor mange celler må kobles i serie?</p>
+  <ol>
+    <li>Spenningene legges sammen i en seriekobling.</li>
+    <li>Antall celler = 36 V : 3,6 V = 10</li>
+  </ol>
+  <p><strong>Svar:</strong> 10 celler i serie.</p>
+</div>
+
+<div class="boks advarsel">
+  <div class="boks-tittel">Sikkerhet: Batterier</div>
+  <p>Ikke åpne batterier. Kaliumhydroksid i alkaliske batterier er etsende for hud og øyne. Kortslutt ikke et batteri, for det kan bli svært varmt. Skadde eller oppblåste litium-ion-batterier kan ta fyr og er vanskelige å slokke. Brukte batterier er farlig avfall og skal leveres til innsamling.</p>
+</div>
+
+<h2>Test deg selv</h2>
+
+<div class="quiz">
+  <p>Hva er anoden i et alkalisk batteri?</p>
+  <ul>
+    <li>mangandioksid</li>
+    <li data-riktig>sinkpulver</li>
+    <li>stålkapselen</li>
+  </ul>
+  <p class="forklaring">Sink oksideres og gir fra seg elektroner. Oksidasjon skjer ved anoden.</p>
+</div>
+
+<div class="quiz">
+  <p>Hvilken del av batteriet gjør samme jobb som saltbroen?</p>
+  <ul>
+    <li>messingstiften</li>
+    <li>stålkapselen</li>
+    <li data-riktig>separatoren med elektrolytten</li>
+  </ul>
+  <p class="forklaring">Separatoren holder anode og katode fra hverandre, men slipper ioner gjennom. Slik kan strømmen gå.</p>
+</div>
+
+<div class="quiz">
+  <p>Hvorfor gir et stort D-batteri samme spenning som et lite AAA-batteri?</p>
+  <ul>
+    <li data-riktig>Spenningen avhenger av stoffene i elektrodene, ikke av størrelsen.</li>
+    <li>Det store batteriet er feil laget.</li>
+    <li>Begge har bare litt sink.</li>
+  </ul>
+  <p class="forklaring">Stoffene bestemmer spenningen. Mer stoff gjør bare at batteriet varer lenger.</p>
+</div>
+
+<div class="quiz">
+  <p>Hva skjer når du lader en mobiltelefon?</p>
+  <ul>
+    <li>Batteriet er et galvanisk element.</li>
+    <li data-riktig>Laderen kjører reaksjonen baklengs. Det er elektrolyse.</li>
+    <li>Det skjer ingen kjemisk reaksjon.</li>
+  </ul>
+  <p class="forklaring">Under lading tvinger strømmen reaksjonen motsatt vei. Det er en elektrolyse.</p>
+</div>
+
+<div class="quiz">
+  <p>Et bilbatteri har seks celler i serie, og hver gir ca. 2 V. Hva er spenningen?</p>
+  <ul>
+    <li>2 V</li>
+    <li>8 V</li>
+    <li data-riktig>12 V</li>
+  </ul>
+  <p class="forklaring">I serie legges spenningene sammen: 6 · 2 V = 12 V.</p>
+</div>
+
+<h2>Ordliste</h2>
+<table>
+  <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
+  <tbody>
+    <tr><td>battericelle</td><td>Én enhet med anode, katode og elektrolytt. Et batteri kan ha én eller flere celler.</td><td>battery cell</td></tr>
+    <tr><td>separator</td><td>Tynt, porøst lag i et batteri som skiller anode og katode, men slipper ioner gjennom.</td><td>separator</td></tr>
+    <tr><td>oppladbart batteri</td><td>Batteri der reaksjonen kan kjøres baklengs med strøm utenfra, slik at det kan brukes igjen.</td><td>rechargeable battery</td></tr>
+  </tbody>
+</table>
+
+<h2>Les mer</h2>
+<ul>
+  <li><em>Kjemien stemmer</em>, kapittelet om redoksreaksjoner og elektrokjemi.</li>
+</ul>
+<p><small>Om kildene: Teksten, eksemplene og figurene på denne siden er laget for dette nettstedet. Siden bygger på undervisningsopplegg i kjemiprosess- og laboratoriefag ved Sauda vgs, som er utarbeidet med utgangspunkt i blant annet <em>Kjemien stemmer</em>, <em>Laboranten</em> og åpne nettkilder.</small></p>
+
+</main>
+</body>
+</html>

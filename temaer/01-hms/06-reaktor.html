@@ -94,16 +94,16 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 @media(prefers-reduced-motion:reduce){.pid .flow{animation:none}}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Reaktoren</h1>
 <div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT1</div>
-<p class="ingress">I en reaktor med en eksoterm reaksjon er det bare noen få grader mellom stabil drift og en løpsk reaksjon. Finn grensen selv.</p>
+<p class="ingress">I en reaktor med en eksoterm reaksjon kan det være bare noen få grader mellom stabil drift og en løpsk reaksjon. Finn grensen selv.</p>
 
 <div class="sim">
   <h2>Simulering: hold reaktoren under kontroll</h2>
-  <p class="hint">En forenklet modell: Varmen fra reaksjonen dobles for hver 10 °C. Kjølesystemet kan fjerne opptil 10 varmeenheter. Flytt glideren og finn temperaturen der reaktoren går over i løpsk tilstand.</p>
+  <p class="hint">En forenklet modell: Varmen fra reaksjonen dobles for hver 10 °C. Kjølesystemet kan fjerne opptil 10 varmeenheter. I modellen er kjølekapasiteten den samme ved alle temperaturer. I virkeligheten øker kjølingen litt når temperaturen stiger. Flytt glideren og finn temperaturen der reaktoren går over i løpsk tilstand.</p>
   <label for="temp">Reaktortemperatur</label>
   <input type="range" id="temp" min="20" max="90" step="1" value="40">
   <div class="readout"><span id="tempVal">40 °C</span> <span class="state ok" id="tempState">Stabil</span></div>
@@ -113,19 +113,62 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   </div>
   <p id="tempTxt" style="margin:12px 0 0"></p>
   <details class="mer"><summary>Hva lærer vi av dette?</summary>
-    <p style="margin:0">Det er liten forskjell mellom «stabil» og «ute av kontroll», bare noen få grader. Derfor har reaktorer høytemperaturalarm, automatisk stopp av tilførsel (forrigling), nødkjøling og ofte mulighet for å tilsette et stoff som stopper reaksjonen. Som operatør må du reagere raskt på en temperatur som stiger, og aldri tilsette reaktanter fortere enn prosedyren sier. Hvis for mye reaktant samles opp uten å reagere, for eksempel fordi temperaturen er for lav, kan alt reagere på en gang senere.</p>
+    <p style="margin:0">I modellen er det bare noen få grader mellom «stabil» og «ute av kontroll». Derfor har reaktorer ofte høytemperaturalarm, automatisk stopp av tilførsel (forrigling), nødkjøling og mulighet for å tilsette et stoff som stopper reaksjonen. Som operatør må du reagere raskt på en temperatur som stiger, og ikke tilsette reaktanter fortere enn prosedyren sier. Hvis for mye reaktant samles opp uten å reagere, for eksempel fordi temperaturen er for lav, kan alt reagere på en gang senere.</p>
   </details>
 </div>
 
 <h2>Test deg selv</h2>
-<details><summary>1. Ved hvilken temperatur går reaktoren i simuleringen over i løpsk tilstand, og hvorfor akkurat der?</summary><p>Ved 54 °C. Der blir varmen fra reaksjonen (2<sup>3,4</sup> ≈ 10,6 enheter) større enn kjølekapasiteten på 10 enheter. Ved 53 °C er varmen 9,8 enheter, og kjølingen klarer så vidt å følge med.</p></details>
-<details><summary>2. Hvorfor er det farlig å tilsette reaktant fortere enn prosedyren sier, særlig hvis temperaturen er lav?</summary><p>Reaktanten kan samle seg opp uten å reagere. Når temperaturen stiger, kan alt reagere på en gang og gi mer varme enn kjølingen klarer.</p></details>
+<div class="quiz">
+  <p>1. Ved hvilken temperatur går reaktoren i simuleringen over i løpsk tilstand?</p>
+  <ul>
+    <li>48 °C</li>
+    <li data-riktig>54 °C</li>
+    <li>60 °C</li>
+  </ul>
+  <p class="forklaring">Ved 54 °C blir varmen fra reaksjonen (2<sup>3,4</sup> ≈ 10,6 enheter) større enn kjølekapasiteten på 10 enheter. Ved 53 °C er varmen 9,8 enheter, og kjølingen klarer så vidt å følge med.</p>
+</div>
+<div class="quiz">
+  <p>2. Når går en reaksjon løpsk?</p>
+  <ul>
+    <li>Når temperaturen passerer 100 °C</li>
+    <li data-riktig>Når reaksjonen lager mer varme enn kjølingen klarer å fjerne</li>
+    <li>Når kjølingen fjerner mer varme enn reaksjonen lager</li>
+  </ul>
+  <p class="forklaring">Da stiger temperaturen, reaksjonen går fortere, og det blir enda varmere.</p>
+</div>
+<div class="quiz">
+  <p>3. Reaktoren står på 49 °C med «Lite margin». Kjølevannsstrømmen går litt ned. Hva kan skje?</p>
+  <ul>
+    <li>Ingenting, for det er langt til grensen</li>
+    <li data-riktig>Reaksjonen kan gå løpsk, fordi kjølingen da fjerner mindre varme</li>
+    <li>Temperaturen synker</li>
+  </ul>
+  <p class="forklaring">Med lite margin skal det bare en liten forstyrrelse til før kjølingen ikke klarer å følge med.</p>
+</div>
+<div class="quiz">
+  <p>4. Hvorfor er det farlig å tilsette reaktant fortere enn prosedyren sier, særlig hvis temperaturen er lav?</p>
+  <ul>
+    <li>Fordi reaktanten fryser</li>
+    <li data-riktig>Fordi reaktanten kan samle seg opp og reagere på en gang senere</li>
+    <li>Fordi reaksjonen da stopper helt</li>
+  </ul>
+  <p class="forklaring">Når temperaturen stiger, kan alt reagere samtidig og gi mer varme enn kjølingen klarer.</p>
+</div>
+<div class="quiz">
+  <p>5. Hva gjør du først som operatør når temperaturen i reaktoren stiger uventet?</p>
+  <ul>
+    <li>Venter og ser om den flater ut</li>
+    <li>Tilsetter mer reaktant for å få reaksjonen ferdig</li>
+    <li data-riktig>Følger prosedyren, for eksempel stopper tilførselen og øker kjølingen</li>
+  </ul>
+  <p class="forklaring">Du må reagere raskt. Det kan være få grader igjen til reaksjonen går løpsk.</p>
+</div>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
-    <tr><td>eksoterm</td><td>En reaksjon som avgir varme til omgivelsene.</td><td></td></tr>
+    <tr><td>eksoterm</td><td>Reaksjon eller prosess som gir fra seg energi til omgivelsene, så det blir varmere rundt. ΔH er negativ.</td><td></td></tr>
     <tr><td>kjølekapasitet</td><td>Hvor mye varme kjølesystemet klarer å fjerne fra reaktoren.</td><td>cooling capacity</td></tr>
   </tbody>
 </table>

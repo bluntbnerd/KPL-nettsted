@@ -94,12 +94,12 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 @media(prefers-reduced-motion:reduce){.pid .flow{animation:none}}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Trykk og løpske reaksjoner</h1>
 <div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT1</div>
-<p class="ingress">Trykk og temperatur er de viktigste prosessparameterne du overvåker som operatør. Når de kommer ut av kontroll, kan utstyret svikte.</p>
+<p class="ingress">Trykk og temperatur er to av de viktigste prosessparameterne du overvåker som operatør. Når de kommer ut av kontroll, kan utstyret svikte.</p>
 
 <h2>Overtrykk og trykkavlastning</h2>
 <h3>Hvordan oppstår overtrykk?</h3>
@@ -112,10 +112,10 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   <li>en kjemisk reaksjon går fortere enn planlagt og lager gass eller varme</li>
   <li>det oppstår brann rundt utstyret</li>
 </ul>
-<p>Husk sammenhengen fra gasslovene: For en gass i et lukket volum øker trykket når temperaturen øker. Og når væske koker, blir den til gass som tar mye større plass.</p>
+<p>Fra fysikken vet du at trykket i en gass i et lukket volum øker når temperaturen øker. Når væske koker, blir den til gass som tar mye større plass. Les mer om dette på siden om <a href="../04-masse-og-energibalanser/gasser.html">gasser</a> i Fysiske prinsipper.</p>
 
 <h3>Trykkavlastning</h3>
-<p>Den siste tekniske barrieren mot overtrykk er trykkavlastningsutstyr, for eksempel en sikkerhetsventil eller en sprengplate. Det skal slippe ut trykket på en kontrollert måte, til fakkel, skrubber eller et trygt sted, før utstyret sprekker.</p>
+<p>Den siste tekniske barrieren mot overtrykk er trykkavlastningsutstyr, for eksempel en sikkerhetsventil eller en sprengplate. Det skal slippe ut trykket på en kontrollert måte, til fakkel, skrubber eller et trygt sted, før utstyret sprekker. En vakuumventil verner mot det motsatte, altså for lavt trykk.</p>
 <div class="to">
   <div><h3>Sikkerhetsventil (PSV)</h3><p>En fjærbelastet ventil som åpner når trykket når et innstilt åpningstrykk, og lukker igjen når trykket faller. På flytskjemaer merkes den ofte med en tag som <strong>PSV-101</strong>.</p></div>
   <div><h3>Sprengplate</h3><p>En tynn metallplate som sprekker ved et bestemt trykk. Den kan ikke lukke seg igjen og må byttes etterpå. Brukes ofte der stoffet er etsende eller klebrig.</p></div>
@@ -161,15 +161,15 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   </svg></div>
   <figcaption>Forenklet flytskjema. Sikkerhetsventilen og sprengplaten slipper gass ut når trykket i tanken blir for høyt. Vakuumventilen slipper luft eller nitrogen inn når trykket blir for lavt. Pilene viser hvilken vei gassen strømmer. En tank trenger ikke ha alle tre.</figcaption>
 </figure>
-<div class="boks viktig"><strong>Regel du aldri skal bryte:</strong> En sikkerhetsventil skal aldri blokkeres, fjernes eller stenges av uten godkjent arbeidstillatelse og andre tiltak på plass. Piper Alpha-ulykken i Nordsjøen i 1988 startet da en pumpe ble satt i gang mens sikkerhetsventilen var fjernet for vedlikehold.</div>
+<div class="boks advarsel"><div class="boks-tittel">Sikkerhetsventilen skal være på plass</div><p>En sikkerhetsventil skal ikke blokkeres, fjernes eller stenges av uten godkjent arbeidstillatelse og andre tiltak på plass. Piper Alpha-ulykken i Nordsjøen i 1988 startet da en pumpe ble satt i gang mens sikkerhetsventilen var fjernet for vedlikehold. Nattskiftet visste ikke at ventilen var fjernet, fordi beskjeden ikke kom fram ved skiftbyttet.</p></div>
 
 <h3>Lag på lag: Slik sikres en trykktank</h3>
-<p>En trykktank er ikke beskyttet av én ting, men av flere lag som slår inn etter hverandre når trykket stiger. Hvert lag har sin egen måler. Det er viktig, fordi hvis alle lagene brukte samme måler, ville én feil på måleren slå ut alle lagene samtidig.</p>
+<p>En trykktank er ikke beskyttet av én ting, men av flere lag som slår inn etter hverandre når trykket stiger. Regulering, alarm og nedstengning har hver sin trykkmåler. Hvis de brukte samme måler, ville én feil på måleren slå ut alle tre samtidig. Sikkerhetsventilen trenger ingen måler, for den reagerer direkte på trykket i tanken.</p>
 <ol>
-  <li><strong>Regulering (PIC-101):</strong> Holder trykket på settpunktet i normal drift ved å åpne eller strupe reguleringsventilen PCV-101.</li>
+  <li><strong>Regulering (PIC-101):</strong> Holder trykket på settpunktet i normal drift ved å åpne eller strupe reguleringsventilen PV-101.</li>
   <li><strong>Høy alarm (PAH-102):</strong> En egen trykkmåler gir alarm i kontrollrommet. Operatøren skal finne årsaken og gripe inn.</li>
-  <li><strong>Høy-høy-alarm med nedstengning (PAHH-103):</strong> En egen måler koblet til sikkerhetssystemet (SIS). Det stenger nødavstengningsventilen XV-101 automatisk, uten at noen trenger å gjøre noe.</li>
-  <li><strong>Mekanisk sikring (PSV-101):</strong> Sikkerhetsventilen åpner av fjærkraft alene. Den trenger verken strøm, instrumentluft eller signal, og er derfor siste tekniske barriere.</li>
+  <li><strong>Høy-høy-alarm med nedstengning (PAHH-103):</strong> En egen trykkmåler er koblet til sikkerhetssystemet (SIS). SIS er et eget styresystem, atskilt fra den vanlige styringen. SIS stenger avstengningsventilen XV-101 på innløpet automatisk, uten at noen trenger å gjøre noe.</li>
+  <li><strong>Mekanisk sikring (PSV-101):</strong> Fjæra holder sikkerhetsventilen lukket. Når trykket i tanken blir større enn fjærkraften, løfter ventilen seg og slipper ut gass. Den trenger verken strøm, signal eller instrumentluft, og er derfor siste tekniske barriere.</li>
 </ol>
 
 <h2>Løpske reaksjoner</h2>
@@ -186,20 +186,56 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
     <li>Høy-høy-alarmen med nedstengning (PAHH)</li>
     <li data-riktig>Sikkerhetsventilen (PSV)</li>
   </ul>
-  <p class="forklaring">Sikkerhetsventilen åpner av fjærkraft alene. Derfor er den den siste tekniske barrieren.</p>
+  <p class="forklaring">Trykket i tanken løfter ventilen når det blir større enn fjærkraften. Ventilen trenger ingen strøm eller signal. Derfor er den den siste tekniske barrieren.</p>
 </div>
-<details><summary>2. Hva er en sikkerhetsventil, og hvorfor må den aldri blokkeres?</summary><p>En fjærbelastet ventil som åpner ved et innstilt trykk og slipper ut overtrykk, og som lukker når trykket faller. Blokkeres den, kan utstyret sprekke ved overtrykk.</p></details>
-<details><summary>3. Hva er forskjellen på en sprengplate og en sikkerhetsventil?</summary><p>En sprengplate er engangs: den sprekker og kan ikke lukke seg igjen, så den må byttes. En sikkerhetsventil lukker igjen når trykket faller.</p></details>
-<details><summary>4. Væske er stengt inne mellom to stengte ventiler og blir varmet opp av sola. Hva er faren?</summary><p>Termisk ekspansjon. Væske utvider seg ved oppvarming, og innestengt væske kan gi svært høyt trykk.</p></details>
-<details><summary>5. Reaksjonsfarten dobles omtrent for hver … grader. Hvorfor gjør det reaktorer farlige?</summary><p>For hver 10 °C. Varmeproduksjonen øker mye raskere enn kjølingen, så det er bare noen få grader mellom stabil drift og en løpsk reaksjon.</p></details>
+<div class="quiz">
+  <p>2. Hvorfor må en sikkerhetsventil ikke blokkeres mens anlegget er i drift?</p>
+  <ul>
+    <li>Fordi den da begynner å lekke</li>
+    <li data-riktig>Fordi utstyret da kan sprekke hvis trykket blir for høyt</li>
+    <li>Fordi reguleringen da slutter å virke</li>
+  </ul>
+  <p class="forklaring">Sikkerhetsventilen er den siste tekniske barrieren mot overtrykk. Er den blokkert, er det ingenting som slipper ut trykket hvis de andre lagene svikter.</p>
+</div>
+<div class="quiz">
+  <p>3. Hva er forskjellen på en sprengplate og en sikkerhetsventil?</p>
+  <ul>
+    <li>Sprengplaten åpner ved lavere trykk</li>
+    <li>Sprengplaten trenger strøm for å virke</li>
+    <li data-riktig>Sprengplaten kan ikke lukke seg igjen og må byttes etterpå</li>
+  </ul>
+  <p class="forklaring">En sprengplate sprekker og er brukt opp. En sikkerhetsventil lukker igjen når trykket har falt.</p>
+</div>
+<div class="quiz">
+  <p>4. Væske er stengt inne mellom to stengte ventiler og blir varmet opp av sola. Hva er faren?</p>
+  <ul>
+    <li>Væsken fryser og sprenger røret</li>
+    <li data-riktig>Væsken utvider seg, og trykket kan bli svært høyt</li>
+    <li>Ingen fare, for væsken kan ikke komme ut</li>
+  </ul>
+  <p class="forklaring">Dette kalles termisk ekspansjon. Væske utvider seg når den blir varm. Når den ikke har noe sted å gå, stiger trykket raskt.</p>
+</div>
+<div class="quiz">
+  <p>5. Reaksjonsfarten dobles omtrent for hver …</p>
+  <ul>
+    <li>1 °C temperaturen stiger</li>
+    <li data-riktig>10 °C temperaturen stiger</li>
+    <li>100 °C temperaturen stiger</li>
+  </ul>
+  <p class="forklaring">Dette er en tommelfingerregel. Varmen fra reaksjonen øker mye raskere enn kjølingen, så det kan være bare noen få grader mellom stabil drift og en løpsk reaksjon.</p>
+</div>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
     <tr><td>designtrykk</td><td>Det høyeste trykket et utstyr er laget for å tåle.</td><td>design pressure</td></tr>
-    <tr><td>sikkerhetsventil</td><td>En fjærbelastet ventil som åpner og slipper ut trykk når trykket blir for høyt, og lukker igjen når det faller.</td><td>pressure safety valve (PSV)</td></tr>
+    <tr><td>termisk ekspansjon</td><td>At et stoff utvider seg når det blir varmt. Innestengt væske kan da gi svært høyt trykk.</td><td>thermal expansion</td></tr>
+    <tr><td>sikkerhetsventil</td><td>En fjærbelastet ventil som åpner av seg selv når trykket blir for høyt, og stenger når det har falt.</td><td>pressure safety valve (PSV)</td></tr>
     <tr><td>sprengplate</td><td>En tynn plate som sprekker ved et bestemt trykk og må byttes etterpå.</td><td>rupture disc</td></tr>
+    <tr><td>vakuumventil</td><td>En ventil som slipper luft eller nitrogen inn i en tank når trykket blir for lavt, slik at tanken ikke blir trykket sammen.</td><td>vacuum relief valve</td></tr>
+    <tr><td>sikkerhetssystem (SIS)</td><td>Eget styresystem, atskilt fra den vanlige styringen, som stenger ned anlegget automatisk når en farlig grense nås.</td><td>safety instrumented system (SIS)</td></tr>
+    <tr><td>eksoterm</td><td>Reaksjon eller prosess som gir fra seg energi til omgivelsene, så det blir varmere rundt. ΔH er negativ.</td><td></td></tr>
     <tr><td>løpsk reaksjon</td><td>En eksoterm reaksjon der varmen får reaksjonen til å gå stadig fortere, slik at temperaturen kommer ut av kontroll.</td><td>runaway reaction</td></tr>
   </tbody>
 </table>

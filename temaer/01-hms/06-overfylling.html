@@ -94,7 +94,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 @media(prefers-reduced-motion:reduce){.pid .flow{animation:none}}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Overfylling av tank</h1>
@@ -102,28 +102,28 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 <p class="ingress">En tank som blir overfylt, kan gi utslipp, brann eller eksplosjon. Her øver du på nivåsikringen av en vanntank, først i en simulering og så ute på skolens anlegg.</p>
 
 <h2 id="nivaa">Nivåsikring av vanntank på skolens anlegg</h2>
-<p>Det samme prinsippet med lag på lag brukes for nivå. På skolens anlegg pumper en pumpe vann inn i en tank. Fire lag skal hindre at tanken blir overfylt:</p>
+<p>Det samme prinsippet med lag på lag brukes for nivå. I simuleringen pumper en pumpe vann inn i en tank. Fire lag skal hindre at tanken blir overfylt:</p>
 <div class="scroll"><table class="stack">
   <thead><tr><th>Lag</th><th>Instrument</th><th>Hva det gjør</th></tr></thead>
   <tbody>
-    <tr><td data-l="Lag"><strong>Regulering</strong></td><td data-l="Instrument">LT + LIC + LCV</td><td data-l="Gjør">Måler nivået hele tiden og styrer reguleringsventilen på innløpet slik at nivået holder seg på settpunktet. Pumpen går med fast turtall.</td></tr>
+    <tr><td data-l="Lag"><strong>Regulering</strong></td><td data-l="Instrument">LT + LIC + LCV</td><td data-l="Gjør">Måler nivået hele tiden og styrer reguleringsventilen på innløpet slik at nivået holder seg på settpunktet. I simuleringen går pumpen med fast turtall.</td></tr>
     <tr><td data-l="Lag"><strong>Høy alarm</strong></td><td data-l="Instrument">LAH</td><td data-l="Gjør">Gir alarm når nivået blir høyt. Operatøren skal finne årsaken og gripe inn.</td></tr>
     <tr><td data-l="Lag"><strong>Høy-høy-alarm</strong></td><td data-l="Instrument">LAHH</td><td data-l="Gjør">Stopper pumpen automatisk. Pumpen kan ikke startes igjen før LAHH er tilbakestilt.</td></tr>
-    <tr><td data-l="Lag"><strong>Mekanisk sikring</strong></td><td data-l="Instrument">Overløp</td><td data-l="Gjør">Et rør i toppen av tanken leder vannet bort til sluk. Det virker uten strøm, signal eller operatør.</td></tr>
+    <tr><td data-l="Lag"><strong>Mekanisk sikring</strong></td><td data-l="Instrument">Overløp</td><td data-l="Gjør">Et rør i toppen av tanken leder vannet trygt bort, for eksempel til sluk. Overløpet virker uten strøm, signal eller operatør.</td></tr>
   </tbody>
 </table></div>
 <p>Aktiviteten har to deler. Del A er en simulering du gjør i klassen. Del B er et arbeidsark du fyller ut ute på anlegget, med en funksjonstest dere gjør selv.</p>
 
 <div class="sim" id="overfylling">
   <h2>Del A – Simulering: hold tanken unna overfylling</h2>
-  <p class="hint">Taggene i skissen er de samme som på tank 1 på skolens anlegg. Settpunktene er eksempler, og i del B finner du de ekte settpunktene. Gjør oppgavene i rekkefølge, og les hendelsesloggen underveis.</p>
+  <p class="hint">Taggene i skissen er hentet fra tank 1 på skolens anlegg. Settpunktene er eksempler. I del B sjekker du taggene, settpunktene og hvordan anlegget er bygd. Gjør oppgavene i rekkefølge, og les hendelsesloggen underveis.</p>
   <ol>
     <li>Start simuleringen. Se at reguleringen holder nivået nær settpunktet.</li>
     <li>Lukk utløpsventilen HV-201 helt. Klarer reguleringen seg alene?</li>
     <li>Åpne HV-201 igjen til ca. 40 %, og vent til nivået er stabilt. Kryss av for at LT-12075 henger. Strup deretter HV-201 til ca. 15 %, slik at forbruket går ned. Hva skjer med nivået, og hvorfor endrer ikke LCV-12022 stilling? Når LAH gir alarm: stopp pumpen som operatør.</li>
     <li>Start pumpen igjen uten å rette feilen, og ikke grip inn. Hvilket lag stopper pumpen nå? Prøv å starte pumpen før du har tilbakestilt LAHH.</li>
-    <li>Kryss også av for at LAHH-12076 er defekt, og start pumpen. Hva er nå den eneste barrieren som er igjen?</li>
-    <li>Trykk «Nullstill». Kryss av for at LT-12075 henger og at alle lagene bruker samme måler. Start, strup HV-201 til ca. 15 %, og ikke grip inn. Hvorfor kommer det ingen alarm?</li>
+    <li>Kryss også av for at LAHH-12076 er defekt. Tilbakestill LAHH, og start pumpen. Hva er nå den eneste barrieren som er igjen?</li>
+    <li>Trykk «Nullstill», og fjern krysset for at LAHH-12076 er defekt. Kryss av for at LT-12075 henger og at alle lagene bruker samme måler. Start, strup HV-201 til ca. 15 %, og ikke grip inn. Hvorfor kommer det ingen alarm?</li>
   </ol>
   <div class="pid-wrap"><svg class="pid" id="nvSvg" viewBox="0 0 720 395" role="img" aria-label="Flytskjema av vanntank T-12051 med pumpe P-12002 med fast turtall, nivåregulering LIC-12094 med reguleringsventil LCV-12022, høy alarm LAH-12077, høy-høy-alarm LAHH-12076 som stopper pumpen, og overløp til sluk">
         <defs><clipPath id="nvClip"><rect x="321" y="41" width="138" height="298" rx="11"/></clipPath></defs>
@@ -208,6 +208,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
     <span><i style="border-color:var(--c-alm)"></i>Høy alarm</span>
     <span><i style="border-color:var(--c-trp)"></i>Høy-høy og pumpestopp</span>
     <span><i style="border-color:var(--c-psv);border-top-style:solid"></i>Mekanisk sikring</span>
+    <span><i style="border-color:var(--dim)"></i>Stiplet = elektrisk signal</span>
   </div>
   <div class="rad" style="margin-top:14px">
     <button type="button" class="valgt" id="nvRun">Start simulering</button>
@@ -257,7 +258,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 
 <div class="sim ws" id="nivasikring">
   <h2>Del B – Arbeidsark: kartlegg nivåsikringen på skolens anlegg</h2>
-  <div class="boks viktig" style="margin-top:0"><strong>Sikkerhet:</strong> Følg skolens prosedyre for anlegget. Du skal ikke endre settpunktene for alarmer og sikringer, koble ut sikringer eller overstyre noe. Det eneste du endrer, er settpunktet for nivåreguleringen i funksjonstesten (punkt 4), og bare når læreren er til stede.</div>
+  <div class="boks advarsel" style="margin-top:0"><div class="boks-tittel">Sikkerhet</div><p>Følg skolens prosedyre for anlegget. Du skal ikke endre settpunktene for alarmer og sikringer, koble ut sikringer eller overstyre noe. Det eneste settpunktet du endrer, er settpunktet for nivåreguleringen i funksjonstesten (punkt 4), og bare når læreren er til stede.</p></div>
   <h3>1. Finn instrumentene</h3>
   <p>Finn instrumentene på anlegget og fyll inn tabellen. Bruk flytskjemaet for anlegget og skiltene på utstyret. Settpunktene finner du i styresystemet eller i dokumentasjonen.</p>
   <div class="scroll"><table id="wsMap" class="ws-tbl"></table></div>
@@ -300,16 +301,61 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 </div>
 
 <h2>Test deg selv</h2>
-<details><summary>1. Hvorfor skal LAHH ha sin egen måler og ikke bruke signalet fra LT?</summary><p>For å unngå en felles feil. Hvis alle lagene bruker samme måler, kan én målefeil slå ut reguleringen, alarmen og pumpestoppet samtidig.</p></details>
-<details><summary>2. Hvorfor er en måler som henger ekstra lumsk?</summary><p>Fordi ingenting skjer med en gang. Nivået stiger først når noe annet endrer seg, og reguleringen ser ingen endring.</p></details>
+<div class="quiz">
+  <p>1. Hvorfor skal LAHH ha sin egen måler og ikke bruke signalet fra LT?</p>
+  <ul>
+    <li>Fordi LT ikke kan måle høyt nivå</li>
+    <li data-riktig>For at én målefeil ikke skal slå ut både reguleringen og pumpestoppet</li>
+    <li>For at alarmen skal komme raskere</li>
+  </ul>
+  <p class="forklaring">Bruker alle lagene samme måler, kan én feil slå ut alle sammen. Det kalles en felles feil.</p>
+</div>
+<div class="quiz">
+  <p>2. Hvorfor er en nivåmåler som henger, ekstra lumsk?</p>
+  <ul>
+    <li data-riktig>Ingenting skjer med en gang, så ingen merker feilen</li>
+    <li>Den gir alarm hele tiden</li>
+    <li>Den stopper pumpen med en gang</li>
+  </ul>
+  <p class="forklaring">Nivået stiger først når noe annet endrer seg, for eksempel at forbruket går ned. Reguleringen ser ingen endring og gjør ingenting.</p>
+</div>
+<div class="quiz">
+  <p>3. LAHH har stoppet pumpen. Hva må skje før pumpen kan startes igjen?</p>
+  <ul>
+    <li>Ingenting, den starter av seg selv når nivået synker</li>
+    <li data-riktig>Noen må finne årsaken og tilbakestille LAHH</li>
+    <li>Overløpet må tømmes</li>
+  </ul>
+  <p class="forklaring">LAHH låser stoppet. Det tvinger noen til å finne årsaken før pumpen startes igjen.</p>
+</div>
+<div class="quiz">
+  <p>4. Hvorfor er overløp til sluk greit for vann, men ikke for et kjemikalie?</p>
+  <ul>
+    <li>Fordi kjemikalier ikke renner i rør</li>
+    <li data-riktig>Fordi kjemikaliet da havner i avløpet, og det blir et utslipp</li>
+    <li>Fordi overløpet trenger strøm når det er kjemikalier i tanken</li>
+  </ul>
+  <p class="forklaring">Overløpet virker uten strøm og signal, men væsken havner et sted. For et kjemikalie må overløpet gå til en lukket oppsamlingstank.</p>
+</div>
+<div class="quiz">
+  <p>5. Hva er en skjult feil?</p>
+  <ul>
+    <li>En feil som operatøren gjemmer for lederen</li>
+    <li>En feil som gir alarm i kontrollrommet</li>
+    <li data-riktig>En feil på en sikring som ingen merker før sikringen trengs</li>
+  </ul>
+  <p class="forklaring">Sikringer brukes sjelden. Derfor testes de etter et fast program, slik at en feil blir oppdaget i tide.</p>
+</div>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
-    <tr><td>overløp</td><td>Et rør i toppen av en tank som leder bort væske hvis tanken blir for full. Det virker uten strøm og signal.</td><td>overflow</td></tr>
+    <tr><td>overløp</td><td>Et rør høyt oppe på en tank som leder væsken trygt bort hvis tanken blir for full.</td><td>overflow</td></tr>
     <tr><td>forriglingsmatrise</td><td>En tabell som viser hvilke hendelser (årsaker) som utløser hvilke automatiske handlinger (virkninger), for eksempel at en pumpe stopper ved for høyt nivå i en tank.</td><td>cause and effect matrix</td></tr>
-    <tr><td>skjult feil</td><td>En feil på en sikring som ikke merkes før sikringen trengs. Derfor testes sikringer jevnlig.</td><td>hidden failure</td></tr>
+    <tr><td>skjult feil</td><td>En feil i utstyr som sjelden brukes, for eksempel en sikkerhetsventil, som ingen merker før utstyret trengs.</td><td>hidden failure</td></tr>
+    <tr><td>funksjonstest</td><td>Test som viser at en hel sikkerhetsfunksjon virker, fra målingen til at utstyret faktisk stopper eller stenger.</td><td>function test</td></tr>
+    <tr><td>feilsikker</td><td>Koblet slik at en feil, for eksempel et brudd i ledningen, får anlegget til å gå til en trygg tilstand.</td><td>fail-safe</td></tr>
   </tbody>
 </table>
 
@@ -374,9 +420,9 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
     if (S.ofl) { c = 'bad'; t = (com && ltF) ? 'Ingen alarm har gått, fordi alle lagene ser den samme feilaktige målingen. Bare overløpet virker, fordi det ikke trenger noen måler. Dette er en felles feil.' : 'Overløpet tar unna vannet fordi både reguleringen og LAHH har sviktet. Det virker uten strøm og signal, men vannet havner i sluket. Var det et kjemikalie, ville det vært et utslipp.'; }
     else if (S.trip) { c = 'bad'; t = 'LAHH-12076 har stoppet P-12002. Pumpen kan ikke startes før LAHH er tilbakestilt, og du bør finne årsaken før du starter igjen.'; }
     else if (S.lah) { c = 'mid'; t = S.pumpOn ? 'LAH-12077 gir alarm. Som operatør skal du gripe inn nå: stopp pumpen og finn årsaken.' : 'Pumpen er stoppet av operatøren. Nivået synker hvis utløpet er åpent.'; }
-    else if (ltF && S.L > m.lt + 4) { c = 'mid'; t = 'LT-12075 viser ' + Math.round(m.lt) + ' %, men det faktiske nivået er ' + Math.round(S.L) + ' %. Reguleringen tror nivået er for lavt og holder LCV-12022 åpen.'; }
+    else if (ltF && S.L > m.lt + 4) { c = 'mid'; t = 'LT-12075 viser ' + Math.round(m.lt) + ' %, men det faktiske nivået er ' + Math.round(S.L) + ' %. Reguleringen ser ingen endring og lar LCV-12022 stå som før.'; }
     else if (!S.pumpOn) { c = 'mid'; t = 'Pumpen er stoppet av operatøren.'; }
-    else if (E('nvValve').value === '0' && S.speed < 0.05) t = 'Utløpet er stengt. LIC-12094 har stengt LCV-12022, og nivået står stille. Reguleringen klarer denne forstyrrelsen alene.';
+    else if (E('nvValve').value === '0' && S.speed < 0.05) t = 'Utløpet er stengt. LIC-12094 har stengt LCV-12022, og nivået står stille. Reguleringen klarer denne forstyrrelsen alene. Merk at pumpen nå går mot en stengt ventil. Det tåler den bare en kort stund.';
     else t = 'Normal drift. LIC-12094 justerer reguleringsventilen LCV-12022 slik at nivået holder seg nær settpunktet på 50 %.';
     const fb = E('nvFb'); fb.className = 'fb ' + c; fb.textContent = t;
   }

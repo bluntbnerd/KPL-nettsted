@@ -94,7 +94,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 @media(prefers-reduced-motion:reduce){.pid .flow{animation:none}}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Trykktanken</h1>
@@ -103,7 +103,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 
 <div class="sim" id="trykktank">
   <h2>Simulering: øk trykket i tanken</h2>
-  <p class="hint">Flytt glideren og se hvilke lag som slår inn. Kryss deretter av for at PT-101 svikter, og øk trykket igjen.</p>
+  <p class="hint">Flytt glideren og se hvilke lag som slår inn. Senk trykket igjen etter at PAHH har løst ut, og se hva som skjer med XV-101. Kryss deretter av for at PT-101 svikter, og øk trykket igjen. Skissen er forenklet: PAH-102 og PAHH-103 viser både måleren og alarmen i én boble.</p>
   <div class="pid-wrap"><svg class="pid" id="pid" viewBox="0 0 720 340" role="img" aria-label="Flytskjema av trykktank V-101 med regulering, høy alarm, høy-høy-alarm med nedstengning og sikkerhetsventil">
         <!-- Prosesslinjer -->
         <line class="ln" x1="20" y1="290" x2="300" y2="290"/>
@@ -144,7 +144,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
           <polygon class="vl" points="628,72 628,88 640,80"/><polygon class="vl" points="652,72 652,88 640,80"/>
           <line class="imp" x1="640" y1="80" x2="640" y2="94"/>
           <rect class="box" x="632" y="94" width="16" height="10"/>
-          <text x="620" y="72" text-anchor="end" class="tg">PCV-101</text>
+          <text x="620" y="72" text-anchor="end" class="tg">PV-101</text>
           <text x="575" y="190" class="lbl2" id="picRead">PIC viser 5,0 bar</text>
         </g>
 
@@ -172,7 +172,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
           <line class="imp" x1="145" y1="272" x2="145" y2="290"/>
           <polygon class="vl" points="133,282 133,298 145,290"/><polygon class="vl" points="157,282 157,298 145,290"/>
           <text class="tg" x="145" y="315" text-anchor="middle">XV-101</text>
-          <text class="lbl2" x="145" y="328" text-anchor="middle">nødavstengning</text>
+          <text class="lbl2" x="145" y="328" text-anchor="middle">avstengning</text>
         </g>
       </svg></div>
   <div class="legend">
@@ -185,6 +185,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   <label for="tankP" style="margin-top:16px;display:block">Trykk i tanken</label>
   <input type="range" id="tankP" min="0" max="11" step="0.1" value="5">
   <label style="display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:400"><input type="checkbox" id="ptFail"> PT-101 svikter og viser fast 5,0 bar</label>
+  <div class="rad" style="margin-top:8px"><button type="button" id="rstTrip" disabled>Tilbakestill PAHH</button></div>
   <div class="ladder" id="ladder">
     <div data-p="10"><span>10,0 bar</span><span class="sw" style="background:var(--c-psv)"></span><span>Designtrykk. PSV-101 åpner mot fakkel</span></div>
     <div data-p="8.5"><span>8,5 bar</span><span class="sw" style="background:var(--c-trp)"></span><span>PAHH-103: SIS stenger XV-101</span></div>
@@ -202,32 +203,84 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
         <tr><td><strong>C</strong></td><td>Kontroll, regulering</td><td>PIC-101</td></tr>
         <tr><td><strong>A</strong></td><td>Alarm</td><td>PAH-102</td></tr>
         <tr><td><strong>H / HH</strong></td><td>Høy / høy-høy</td><td>PAHH-103</td></tr>
-        <tr><td><strong>V / XV / PSV</strong></td><td>Ventil / avstengningsventil / trykksikkerhetsventil</td><td>PCV-101, XV-101, PSV-101</td></tr>
+        <tr><td><strong>V / XV / PSV</strong></td><td>Ventil / avstengningsventil / trykksikkerhetsventil</td><td>PV-101, XV-101, PSV-101</td></tr>
       </tbody>
     </table></div>
-    <p style="margin:0">Tallene er løpenumre som binder instrumentene sammen i en sløyfe. Første bokstav for nivå er <strong>L</strong> (level), som i LT og LAH i neste simulering.</p>
+    <p style="margin:0">Tallene er løpenumre. I denne skissen har instrumentene i samme sløyfe samme nummer. På mange anlegg kan instrumentene i samme sløyfe ha ulike numre. Første bokstav for nivå er <strong>L</strong> (level), som i LT og LAH i neste simulering.</p>
   </details>
   <details class="mer"><summary>Spørsmål til diskusjon</summary>
     <ol style="margin:0">
       <li>Hvorfor skal ikke XV-101 åpne seg igjen av seg selv når trykket faller?</li>
       <li>Hvorfor er settpunktene lagt i rekkefølgen 5 – 7,5 – 8,5 – 10 bar? Hva skjer hvis PAHH ligger over åpningstrykket til PSV-en?</li>
-      <li>Hvilket lag er det eneste som virker ved strømbrudd?</li>
-      <li>Hvilke av lagene er forebyggende barrierer, og hvilke er konsekvensreduserende, hvis topphendelsen er «tanken revner»?</li>
+      <li>Hvilket lag trenger verken strøm, signal eller instrumentluft for å virke?</li>
+      <li>Les om barrierer på siden <a href="06-barrierer.html">Øv: Sveitserostmodellen</a>. Hvilke av de fire lagene er barrierer som hindrer at tanken revner?</li>
+    </ol>
+  </details>
+  <details class="mer"><summary>Løsningsforslag til diskusjonen</summary>
+    <ol style="margin:0">
+      <li>Noe har fått trykket til å stige. Hvis XV-101 åpner av seg selv, kan det samme skje igjen før noen har funnet årsaken. Derfor må en operatør tilbakestille den med vilje.</li>
+      <li>Lagene skal slå inn ett etter ett. Reguleringen tar vanlige svingninger, alarmen gir operatøren tid, nedstengningen tar over hvis operatøren ikke rekker det, og PSV-en er siste sikring. Ligger PAHH over åpningstrykket til PSV-en, slipper PSV-en gass til fakkel før nedstengningen har fått en sjanse. Da brukes den siste sikringen unødvendig.</li>
+      <li>PSV-101. Den åpner av trykket selv. XV-101 er som regel laget slik at den stenger av seg selv hvis den mister strøm eller luft (feilsikker), så også den går til trygg stilling ved strømbrudd.</li>
+      <li>Alle fire lagene skal hindre at trykket blir så høyt at tanken revner. Ingen av dem begrenser skadene etter at tanken har revnet.</li>
     </ol>
   </details>
 </div>
 
 <h2>Test deg selv</h2>
-<details><summary>1. Hvorfor har hvert lag sin egen trykkmåler?</summary><p>Hvis alle lagene brukte samme måler, ville én feil på måleren slå ut alle lagene samtidig. Det kalles en felles feil.</p></details>
-<details><summary>2. Hvilket lag er det eneste som virker ved strømbrudd?</summary><p>Sikkerhetsventilen PSV-101. Den åpner av fjærkraft.</p></details>
+<div class="quiz">
+  <p>1. Hvorfor har regulering, alarm og nedstengning hver sin trykkmåler?</p>
+  <ul>
+    <li>For at operatøren skal få flere tall å se på</li>
+    <li data-riktig>For at én feil på en måler ikke skal slå ut alle lagene samtidig</li>
+    <li>Fordi én måler ikke tåler høyt trykk</li>
+  </ul>
+  <p class="forklaring">Bruker flere lag samme måler, kan én målefeil slå ut alle sammen. Det kalles en felles feil.</p>
+</div>
+<div class="quiz">
+  <p>2. Hvilket lag trenger verken strøm, signal eller instrumentluft for å virke?</p>
+  <ul>
+    <li>PIC-101</li>
+    <li>PAHH-103 og SIS</li>
+    <li data-riktig>PSV-101</li>
+  </ul>
+  <p class="forklaring">Fjæra holder sikkerhetsventilen lukket, og trykket i tanken løfter den når trykket blir større enn fjærkraften.</p>
+</div>
+<div class="quiz">
+  <p>3. PT-101 henger og viser 5,0 bar, men det faktiske trykket stiger. Hva gjør PIC-101?</p>
+  <ul>
+    <li>Åpner PV-101 mer</li>
+    <li data-riktig>Ingenting, fordi den tror trykket er normalt</li>
+    <li>Gir alarm til operatøren</li>
+  </ul>
+  <p class="forklaring">Reguleringen ser bare sin egen måler. Derfor trengs alarm og nedstengning med egne målere.</p>
+</div>
+<div class="quiz">
+  <p>4. PAHH-103 har stengt XV-101, og trykket har falt igjen. Hva skjer med XV-101?</p>
+  <ul>
+    <li>Den åpner av seg selv</li>
+    <li data-riktig>Den blir stengt til noen tilbakestiller den</li>
+    <li>PIC-101 åpner den</li>
+  </ul>
+  <p class="forklaring">Nedstengningen låser seg. Da må noen finne årsaken før anlegget startes igjen.</p>
+</div>
+<div class="quiz">
+  <p>5. I hvilken rekkefølge slår lagene inn når trykket stiger?</p>
+  <ul>
+    <li>Sikkerhetsventil – alarm – nedstengning – regulering</li>
+    <li data-riktig>Regulering – alarm – nedstengning – sikkerhetsventil</li>
+    <li>Alarm – regulering – sikkerhetsventil – nedstengning</li>
+  </ul>
+  <p class="forklaring">Lagene ligger etter hverandre: 5 – 7,5 – 8,5 – 10 bar. Sikkerhetsventilen er siste sikring.</p>
+</div>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
-    <tr><td>settpunkt</td><td>Verdien reguleringen prøver å holde, for eksempel 5,0 bar.</td><td>setpoint</td></tr>
-    <tr><td>nødavstengning</td><td>Automatisk stenging av ventiler eller utstyr når en farlig grense er nådd.</td><td>emergency shutdown (ESD)</td></tr>
-    <tr><td>felles feil</td><td>Én feil som slår ut flere sikringslag samtidig, for eksempel fordi de bruker samme måler.</td><td>common cause failure</td></tr>
+    <tr><td>settpunkt</td><td>Verdien prosessen skal holde, for eksempel 80 °C eller 2,0 bar.</td><td>setpoint</td></tr>
+    <tr><td>sikkerhetssystem (SIS)</td><td>Eget styresystem, atskilt fra den vanlige styringen, som stenger ned anlegget automatisk når en farlig grense nås.</td><td>safety instrumented system (SIS)</td></tr>
+    <tr><td>feilsikker</td><td>Koblet slik at en feil, for eksempel et brudd i ledningen, får anlegget til å gå til en trygg tilstand.</td><td>fail-safe</td></tr>
+    <tr><td>felles feil</td><td>Én feil som slår ut flere sikringer på en gang, for eksempel fordi de bruker samme måler.</td><td>common cause failure</td></tr>
   </tbody>
 </table>
 
@@ -244,28 +297,35 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   const E = id => document.getElementById(id);
   const nb = v => v.toFixed(1).replace('.', ',');
   /* Trykktank */
-  const tP = E('tankP'), pf = E('ptFail');
+  const tP = E('tankP'), pf = E('ptFail'), rb = E('rstTrip');
+  let tripped = false;
   function upTank() {
     const p = +tP.value, fail = pf.checked;
+    if (p >= 8.5) tripped = true;
     E('pvText').textContent = nb(p) + ' bar';
     E('picRead').textContent = 'PIC viser ' + (fail ? '5,0' : nb(p)) + ' bar';
     const reg = E('gReg');
     reg.classList.toggle('dead', fail); reg.classList.toggle('on', !fail && p > 6);
     E('gAlm').classList.toggle('on', p >= 7.5);
-    E('gTrp').classList.toggle('on', p >= 8.5);
+    E('gTrp').classList.toggle('on', tripped);
     E('gPsv').classList.toggle('on', p >= 10);
+    rb.disabled = !(tripped && p < 8.5);
     document.querySelectorAll('#ladder div').forEach(d => d.classList.toggle('hit', p >= +d.dataset.p));
+    const fortsatt = ' Med XV-101 stengt kommer det ikke mer inn i tanken. Trykket kan likevel stige videre, for eksempel ved brann rundt tanken eller en reaksjon inni den.';
     let t;
-    if (p < 6) t = 'Normal drift. PIC-101 holder trykket nær settpunktet ved å åpne eller strupe PCV-101.';
-    else if (p < 7.5) t = 'Trykket stiger. PIC-101 åpner PCV-101 mer for å slippe ut gass. Ingen alarm ennå.';
+    if (p < 6) t = 'Normal drift. PIC-101 holder trykket nær settpunktet ved å åpne eller strupe PV-101.';
+    else if (p < 7.5) t = 'Trykket stiger. PIC-101 åpner PV-101 mer for å slippe ut gass. Ingen alarm ennå.';
     else if (p < 8.5) t = 'PAH-102 gir alarm. Operatøren må finne årsaken og gripe inn, for eksempel redusere tilførselen.';
-    else if (p < 10) t = 'PAHH-103 har løst ut. SIS stenger XV-101 automatisk, uavhengig av operatøren og reguleringen. Ventilen må tilbakestilles manuelt etter at årsaken er funnet.';
-    else t = 'PSV-101 åpner av fjærkraft og slipper gass til fakkel. Den trenger verken strøm, signal eller instrumentluft.' + (p > 10.5 ? ' Trykket er nå over designtrykket. Hvis PSV-en ikke åpner, kan tanken revne. Derfor testes sikkerhetsventiler jevnlig.' : '');
-    if (fail && p > 5.5) t = 'PT-101 viser fortsatt 5,0 bar, så PIC-101 tror alt er normalt og gjør ingenting. ' + (p < 7.5 ? 'Ingen andre lag har slått inn ennå.' : 'Men de andre lagene har egne målere og ser det faktiske trykket. ') + (p >= 7.5 ? t : '');
+    else if (p < 10) t = 'PAHH-103 har løst ut. SIS stenger XV-101 automatisk, uavhengig av operatøren og reguleringen. Ventilen må tilbakestilles manuelt etter at årsaken er funnet.' + fortsatt;
+    else t = 'PSV-101 åpner. Trykket i tanken er nå større enn fjærkraften, og ventilen slipper gass til fakkel. Den trenger verken strøm, signal eller instrumentluft.' + (p > 10.5 ? ' Trykket er nå over designtrykket. Hvis PSV-en ikke åpner, kan tanken revne. Derfor testes sikkerhetsventiler jevnlig.' : '');
+    if (fail && p > 5.05) t = 'PT-101 viser fortsatt 5,0 bar, så PIC-101 tror alt er normalt og gjør ingenting. ' + (p < 7.5 ? 'Ingen andre lag har slått inn ennå.' : 'Men de andre lagene har egne målere og ser det faktiske trykket. ') + (p >= 7.5 ? t : '');
+    let cls = p < 7.5 && !(fail && p > 5.05) ? 'ok' : p < 8.5 ? 'mid' : 'bad';
+    if (tripped && p < 8.5) { t = 'XV-101 er fortsatt stengt, selv om trykket er under 8,5 bar. Nedstengningen åpner ikke av seg selv. Finn årsaken, og trykk så «Tilbakestill PAHH».'; cls = 'bad'; }
     const fb = E('pidFb');
-    fb.className = 'fb ' + (p < 7.5 && !(fail && p > 5.5) ? 'ok' : p < 8.5 ? 'mid' : 'bad');
+    fb.className = 'fb ' + cls;
     fb.textContent = t;
   }
+  rb.addEventListener('click', () => { tripped = false; upTank(); });
   tP.addEventListener('input', upTank); pf.addEventListener('change', upTank); upTank();
 }
 </script>

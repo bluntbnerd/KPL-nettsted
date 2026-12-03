@@ -43,10 +43,10 @@ KPL.sti("01-hms", [
     { fil: "06-eksplosjonsomrade.html", tittel: "Øv: Eksplosjonsområdet", meny: "Eksplosjonsområdet", status: "ferdig" }
   ]},
   { emne: "Trykk og løpske reaksjoner", beskrivelse: "Overtrykk, nivåsikring og løpske reaksjoner", ikon: "bilder/ikon-trykk.svg", sider: [
-    { fil: "06-trykk.html", tittel: "Trykk og løpske reaksjoner", meny: "Trykk og reaksjoner", status: "utkast" },
-    { fil: "06-trykktank.html", tittel: "Øv: Trykktanken", meny: "Trykktanken", status: "utkast" },
-    { fil: "06-overfylling.html", tittel: "Øv: Overfylling av tank", meny: "Overfylling", status: "utkast" },
-    { fil: "06-reaktor.html", tittel: "Øv: Reaktoren", meny: "Reaktoren", status: "utkast" }
+    { fil: "06-trykk.html", tittel: "Trykk og løpske reaksjoner", meny: "Trykk og reaksjoner", status: "ferdig" },
+    { fil: "06-trykktank.html", tittel: "Øv: Trykktanken", meny: "Trykktanken", status: "ferdig" },
+    { fil: "06-overfylling.html", tittel: "Øv: Overfylling av tank", meny: "Overfylling", status: "ferdig" },
+    { fil: "06-reaktor.html", tittel: "Øv: Reaktoren", meny: "Reaktoren", status: "ferdig" }
   ]},
   { emne: "Sikkert arbeid i anlegget", beskrivelse: "Lås og merk, lukkede rom, SJA og barrierer", ikon: "bilder/ikon-las.svg", sider: [
     { fil: "06-loto.html", tittel: "Lås og merk og lukkede rom", meny: "Lås og merk", status: "utkast" },
@@ -70,6 +70,6 @@ KPL.sti("01-hms", [
     { fil: "09-beredskap.html", tittel: "Beredskap og avvikshåndtering", meny: "Beredskap", status: "ferdig" }
   ]},
   { emne: "Storulykker – hva kan vi lære?", beskrivelse: "Piper Alpha, Bhopal, Texas City og Vest Tank", ikon: "bilder/ikon-storulykke.svg", sider: [
-    { fil: "10-storulykker.html", tittel: "Storulykker – hva kan vi lære?", meny: "Storulykker", status: "utkast" }
+    { fil: "10-storulykker.html", tittel: "Storulykker – hva kan vi lære?", meny: "Storulykker", status: "ferdig" }
   ]}
 ], { oppslag: true });
