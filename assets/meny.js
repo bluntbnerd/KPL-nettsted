@@ -943,9 +943,13 @@
     function skrivUt(s) {
       document.body.classList.add("skriv-ett-ark");
       s.classList.add("ark-valgt");
+      // Merk veien fra body ned til arket, så alt annet kan skjules ved utskrift
+      var sti = [];
+      for (var p = s.parentElement; p && p !== document.body; p = p.parentElement) { p.classList.add("ark-sti"); sti.push(p); }
       var ferdig = function () {
         document.body.classList.remove("skriv-ett-ark");
         s.classList.remove("ark-valgt");
+        sti.forEach(function (p) { p.classList.remove("ark-sti"); });
         window.removeEventListener("afterprint", ferdig);
       };
       window.addEventListener("afterprint", ferdig);
