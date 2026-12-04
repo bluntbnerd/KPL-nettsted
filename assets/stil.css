@@ -1055,14 +1055,4 @@ figure.forstorret div:has(> * svg, > * canvas) > * { margin-top: .6em; }
 .fordypning-boks li { font-weight: 600; }
 .fordypning-merk { font-size: .85rem; color: var(--dempet); margin: .2em 0 0; }
 
-/* Arbeidsark: skriv ut ett ark om gangen */
-.ark-skriv-ut { float: right; margin: .3em 0 .5em 1em; padding: .35em .8em; font: inherit; font-size: .85rem; cursor: pointer; border: 1px solid var(--linje); border-radius: 6px; background: var(--flate, transparent); color: inherit; }
-.ark-skriv-ut:hover { border-color: currentColor; }
-@media print {
-  .ark-skriv-ut { display: none !important; }
-  /* Skjul alt utenom arket og veien ned til det, og fjern høyde og luft som kan gi en tom første side */
-  body.skriv-ett-ark > :not(.ark-sti),
-  body.skriv-ett-ark .ark-sti > :not(.ark-sti):not(.ark-valgt) { display: none !important; }
-  body.skriv-ett-ark, body.skriv-ett-ark .ark-sti { display: block !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; max-width: none !important; border: 0 !important; box-shadow: none !important; }
-  body.skriv-ett-ark .ark-valgt { break-before: avoid !important; page-break-before: avoid !important; margin-top: 0 !important; }
-}
+

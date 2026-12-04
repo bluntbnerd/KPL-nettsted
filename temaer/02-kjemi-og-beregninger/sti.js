@@ -63,10 +63,10 @@ KPL.sti("02-kjemi-og-beregninger", [
       { fil: "redoks-spenningsrekka.html", tittel: "Oksidasjon og reduksjon", meny: "Redoks", type: "fagstoff", status: "utkast" },
       { fil: "spenningsrekka.html", tittel: "Spenningsrekka", type: "fagstoff", status: "utkast" },
       { fil: "galvanisk-element.html", tittel: "Galvanisk element", meny: "Galvanisk element", type: "fagstoff", status: "utkast" },
-      { fil: "batteri.html", tittel: "Batteriet – et galvanisk element i lomma", meny: "Batteriet", type: "fagstoff", status: "utkast", fordypning: true },
+      { fil: "batteri.html", tittel: "Batterier – galvaniske elementer i lomma", meny: "Batterier", type: "fagstoff", status: "utkast", fordypning: true },
       { fil: "elektrolyse.html", tittel: "Elektrolyse", type: "fagstoff", status: "utkast" },
-      { fil: "aluminium-elektrolyse.html", tittel: "Øv: aluminiumsverket (simulering)", meny: "Aluminiumsverket", type: "simulering", status: "utkast" },
-      { fil: "smelteverk-mangan.html", tittel: "Smelteverket: karbon gir elektronene, strømmen gir varme", meny: "Smelteverket", type: "fagstoff", status: "utkast", fordypning: true },
+      { fil: "aluminium-elektrolyse.html", tittel: "Øv: aluminiumsverk (simulering)", meny: "Aluminiumsverk", type: "simulering", status: "utkast" },
+      { fil: "smelteverk-mangan.html", tittel: "Smelteverk: karbon gir elektronene, strømmen gir varme", meny: "Smelteverk", type: "fagstoff", status: "utkast", fordypning: true },
       { fil: "korrosjon.html", tittel: "Korrosjon", type: "fagstoff", status: "utkast" },
       { fil: "hva-kan-du-na-2d.html", tittel: "Hva kan du nå?", type: "sjekk", status: "utkast" }
     ]
