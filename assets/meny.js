@@ -935,6 +935,39 @@
       vindu.fyll(alle, mangler ? "Noen sider i emnet er ikke med. Åpne dem først, så kommer begrepene deres med her." : "");
     });
   }
+  // Arbeidsark: hvert <section class="ark"> får knappen «Skriv ut dette arket».
+  // ?ark=3 i adressen åpner utskrift av ark 3 direkte (brukes fra lærersiden).
+  function byggArkUtskrift() {
+    var ark = document.querySelectorAll("main section.ark");
+    if (!ark.length) return;
+    function skrivUt(s) {
+      document.body.classList.add("skriv-ett-ark");
+      s.classList.add("ark-valgt");
+      var ferdig = function () {
+        document.body.classList.remove("skriv-ett-ark");
+        s.classList.remove("ark-valgt");
+        window.removeEventListener("afterprint", ferdig);
+      };
+      window.addEventListener("afterprint", ferdig);
+      window.print();
+    }
+    ark.forEach(function (s, i) {
+      var k = document.createElement("button");
+      k.type = "button";
+      k.className = "ark-skriv-ut ikke-utskrift";
+      k.textContent = "🖨 Skriv ut dette arket";
+      k.addEventListener("click", function () { skrivUt(s); });
+      s.insertBefore(k, s.firstChild);
+    });
+    var m = /[?&]ark=(\d+)/.exec(location.search);
+    var v = /[?&]vis=(\d+)/.exec(location.search);
+    if (v && ark[v[1] - 1]) setTimeout(function () { ark[v[1] - 1].scrollIntoView(); }, 300);
+    if (m && ark[m[1] - 1]) {
+      ark[m[1] - 1].scrollIntoView();
+      setTimeout(function () { skrivUt(ark[m[1] - 1]); }, 400);
+    }
+  }
+
   // ---------- Forstørr-knapp på figurer med tegning, simulering eller animasjon ----------
   // Figuren kan bli like bred som tekstspalten. Tekst som sto ved
   // siden av figuren, havner da under.
@@ -1428,6 +1461,7 @@
     byggOrdtestTips();
     byggUndertemakort();
     if (!erForside) byggForstorr();
+    byggArkUtskrift();
     if (!erForside) { byggSidemeny(); byggFordypningslenker(); byggBla(); byggToc(); }
     byggTemakort();
     byggNaa();

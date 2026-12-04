@@ -16,7 +16,7 @@
 .fremd div{height:100%;background:var(--grn);transition:width .3s}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Sorter avfallet</h1>
@@ -39,13 +39,13 @@
 
 <h2>Test deg selv</h2>
 <details><summary>1. En kollega vil helle en liten rest kobbersulfatløsning i vasken, fordi «det er så lite». Hva svarer du?</summary><p>Kobber er et tungmetall og er giftig for liv i vann, også i små mengder. Mange små rester blir mye til sammen. Resten skal i beholderen for tungmetallholdig avfall.</p></details>
-<details><summary>2. Hvorfor regnes oljete filler som farlig avfall, selv om det mest er tøy?</summary><p>Fordi det er forurenset med olje. Alt som er forurenset med et farlig stoff, regnes som farlig avfall.</p></details>
+<details><summary>2. Hvorfor regnes oljete filler som farlig avfall, selv om det mest er tøy?</summary><p>Fordi det er forurenset med olje. Avfall som er forurenset med olje eller andre farlige stoffer, regnes som regel som farlig avfall.</p></details>
 
 <h2>Ordliste</h2>
 <table>
   <thead><tr><th>Begrep</th><th>Forklaring</th><th>Engelsk</th></tr></thead>
   <tbody>
-    <tr><td>farlig avfall</td><td>Avfall som kan skade mennesker eller miljøet, for eksempel løsemidler, tungmetaller, syrer og baser.</td><td>hazardous waste</td></tr>
+    <tr><td>farlig avfall</td><td>Avfall med farlige egenskaper, for eksempel giftig, etsende, brannfarlig eller miljøskadelig. Eksempler er løsemidler, tungmetaller, syrer og baser.</td><td>hazardous waste</td></tr>
     <tr><td>halogenert løsemiddel</td><td>Et organisk løsemiddel som inneholder fluor, klor, brom eller jod (halogener), for eksempel diklormetan.</td><td>halogenated solvent</td></tr>
     <tr><td>tungmetall</td><td>Et metall med høy tetthet, for eksempel bly, kvikksølv, kadmium og kobber. Mange tungmetaller er giftige for liv i vann selv i små mengder, og noen også for mennesker.</td><td></td></tr>
   </tbody>
@@ -64,13 +64,13 @@
 {
   const KAT = ['Organiske løsemidler uten halogen', 'Halogenerte løsemidler', 'Uorganiske syrer', 'Baser', 'Tungmetallholdig avfall', 'Oljeholdig avfall', 'Vanlig avfall (ikke farlig)'];
   const A = [
-    ['Rester av aceton og etanol fra vask av glassutstyr', 0, 'Brannfarlige, organiske løsemidler uten klor, brom eller fluor.'],
+    ['Rester av aceton og etanol fra vask av glassutstyr', 0, 'Brannfarlige, organiske løsemidler uten halogener (fluor, klor, brom eller jod).'],
     ['Diklormetan fra en ekstraksjon', 1, 'Diklormetan inneholder klor og er derfor et halogenert løsemiddel. Skal ikke blandes med de andre løsemidlene.'],
     ['Overskudd av saltsyre fra byretten', 2, 'Uorganisk syre. Noen bedrifter nøytraliserer fortynnede syrer etter en godkjent prosedyre. Ellers samles syren.'],
     ['Rester av natronlut', 3, 'Base. Skal holdes adskilt fra syreavfall, fordi de reagerer med hverandre og gir varme.'],
     ['Løsning med kobbersulfat', 4, 'Kobber er et tungmetall og er giftig for liv i vann.'],
-    ['Et knust kvikksølvtermometer', 4, 'Kvikksølv er svært giftig. Samles opp med eget kvikksølvsett og leveres for seg, ikke sammen med andre tungmetallrester.'],
-    ['Brukt smøreolje fra en pumpe', 5, 'Spillolje er farlig avfall og skal samles i egen beholder.'],
+    ['Et knust kvikksølvtermometer', 4, 'Kvikksølv hører til tungmetallholdig avfall, men er svært giftig. Det samles opp med kvikksølvsett i en egen, tett beholder. Luft rommet godt.'],
+    ['Brukt smøreolje fra en pumpe', 5, 'Brukt olje (spillolje) er farlig avfall og skal samles i egen beholder.'],
     ['Oljete filler og oljefilter', 5, 'Det som er forurenset med olje, regnes som oljeholdig avfall.'],
     ['Ren papp fra emballasje', 6, 'Ikke forurenset, så den sorteres som papp og går til gjenvinning.']
   ];

@@ -1054,3 +1054,12 @@ figure.forstorret div:has(> * svg, > * canvas) > * { margin-top: .6em; }
 .fordypning-boks ul { margin: .3em 0 .2em; padding-left: 1.2em; }
 .fordypning-boks li { font-weight: 600; }
 .fordypning-merk { font-size: .85rem; color: var(--dempet); margin: .2em 0 0; }
+
+/* Arbeidsark: skriv ut ett ark om gangen */
+.ark-skriv-ut { float: right; margin: .3em 0 .5em 1em; padding: .35em .8em; font: inherit; font-size: .85rem; cursor: pointer; border: 1px solid var(--linje); border-radius: 6px; background: var(--flate, transparent); color: inherit; }
+.ark-skriv-ut:hover { border-color: currentColor; }
+@media print {
+  .ark-skriv-ut { display: none !important; }
+  body.skriv-ett-ark main > *:not(.ark-valgt) { display: none !important; }
+  body.skriv-ett-ark .ark-valgt { break-before: auto !important; }
+}

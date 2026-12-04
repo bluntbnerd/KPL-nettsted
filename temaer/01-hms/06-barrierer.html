@@ -94,17 +94,21 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 @media(prefers-reduced-motion:reduce){.pid .flow{animation:none}}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Sveitserostmodellen</h1>
 <div class="merker"><span class="fag">PT</span> <strong>Kompetansemål:</strong> PT1</div>
-<p class="ingress">Ingen sikring er perfekt. Derfor har et anlegg mange barrierer etter hverandre. En ulykke skjer når flere av dem svikter samtidig.</p>
+<p class="ingress">Ingen sikring er perfekt. Derfor har et anlegg mange barrierer etter hverandre. En ulykke skjer når alle barrierene svikter samtidig.</p>
 
 <h2 id="barrierer">Barrierer: sveitserostmodellen</h2>
-<p>Et anlegg har flere <strong>sikkerhetsbarrierer</strong> som hver skal stoppe en hendelse: riktig konstruksjon, alarmer, forriglinger, nødavstengning, prosedyrer og opplæring. Lagene i simuleringene med <a href="06-trykktank.html">trykktanken</a> og <a href="06-overfylling.html">vanntanken</a> er eksempler på slike barrierer. Ingen barriere er perfekt. Alle har «hull». En ulykke skjer når hullene i flere barrierer står på linje samtidig.</p>
+<p>Et anlegg har flere <strong>sikkerhetsbarrierer</strong> som hver skal stoppe en hendelse: riktig konstruksjon, alarmer, forriglinger, nødavstengning, prosedyrer og opplæring.</p>
+<ul>
+  <li><strong>Forriglinger</strong> er automatiske sperrer, for eksempel at en pumpe stopper når tanken er tom. En <strong>forriglingsmatrise</strong> viser hvilke signaler som utløser hvilke handlinger.</li>
+  <li><strong>Nødavstengning (ESD)</strong> stenger ned hele eller deler av anlegget ved alvorlige hendelser.</li>
+</ul>
+<p>Lagene i simuleringene med <a href="06-trykktank.html">trykktanken</a> og <a href="06-overfylling.html">vanntanken</a> er eksempler på slike barrierer. Ingen barriere er perfekt. Alle har «hull». En ulykke skjer når hullene i alle barrierene står på linje samtidig.</p>
 <p>Modellen er laget av den britiske psykologen James Reason, og den er en forenkling. Hullene kan komme av feil som gjøres der og da, for eksempel at noen glemmer et steg i prosedyren. De kan også komme av svakheter som har ligget skjult lenge, for eksempel en alarm som aldri er testet. Hullene endrer seg hele tiden.</p>
-<p><strong>Forriglinger</strong> er automatiske sperrer, for eksempel at en pumpe stopper når tanken er tom. En <strong>forriglingsmatrise</strong> viser hvilke signaler som utløser hvilke handlinger. <strong>Nødavstengning (ESD)</strong> stenger ned hele eller deler av anlegget ved alvorlige hendelser.</p>
 
 <div class="sim ost">
   <h2>Simulering: når hullene står på linje</h2>
@@ -119,7 +123,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   <p>1. Hva skjer i modellen når én barriere er svekket?</p>
   <ul>
     <li>Det skjer en ulykke med en gang</li>
-    <li data-riktig>Faren stoppes av neste barriere, men det skal mindre til før en ulykke skjer</li>
+    <li data-riktig>De andre barrierene kan fortsatt stoppe faren, men det skal mindre til før en ulykke skjer</li>
     <li>Ingenting, fordi de andre barrierene alltid holder</li>
   </ul>
   <p class="forklaring">De andre barrierene kan fortsatt stoppe faren. Men hver svekkelse gjør at det skal færre feil til før hullene står på linje.</p>
@@ -149,7 +153,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
     <li data-riktig>Arbeidstillatelsen og skiftoverleveringen, så nattskiftet ikke visste at ventilen manglet</li>
     <li>Ingen, sikkerhetsventilen var den eneste barrieren</li>
   </ul>
-  <p class="forklaring">Sikkerhetsventilen var fjernet, blindflensen var ikke tett, og beskjeden nådde ikke nattskiftet. Flere hull sto på linje, og nattskiftet startet pumpen. Les mer i <a href="10-storulykker.html#piper">Storulykker</a>.</p>
+  <p class="forklaring">Sikkerhetsventilen var fjernet, blindflensen var ikke tett, og beskjeden nådde ikke nattskiftet. Flere hull sto på linje, og nattskiftet startet pumpa. Les mer i <a href="10-storulykker.html#piper">Storulykker</a>.</p>
 </div>
 
 <h2>Ordliste</h2>
@@ -166,6 +170,8 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 <h2>Les mer</h2>
 <ul>
   <li><a href="10-storulykker.html">Storulykker – hva kan vi lære?</a></li>
+  <li><a href="../05-maling-styring-regulering/forriglinger.html">Forriglinger</a> i Automasjon.</li>
+  <li><a href="../11-tekniske-flytskjemaer/les-en-forriglingsmatrise.html">Les en forriglingsmatrise</a> i Tekniske flytskjemaer.</li>
 </ul>
 <p><small>Om kildene: Teksten, eksemplene og figurene på denne siden er laget for dette nettstedet. Siden bygger på undervisningsopplegg i kjemiprosess- og laboratoriefag ved Sauda vgs, som er utarbeidet med utgangspunkt i blant annet <em>Kjemien stemmer</em>, <em>Laboranten</em> og åpne nettkilder.</small></p>
 </main>
@@ -175,7 +181,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   const B = ['Konstruksjon: riktig materiale og sikkerhetsventil', 'Gassdetektor, alarm og nødavstengning', 'Prosedyre og arbeidstillatelse', 'Opplæring og årvåkne operatører'];
   const svekket = [false, false, false, false];
   const ost = document.getElementById('ost'), ok = document.getElementById('ost-k');
-  ok.innerHTML = B.map((b, i) => `<label><input type="checkbox" data-i="${i}"> ${i + 1}. ${b} er svekket</label>`).join('');
+  ok.innerHTML = B.map((b, i) => `<label><input type="checkbox" data-i="${i}"> ${i + 1}. ${b}</label>`).join('');
   const HULL = [[55, 160], [40, 150], [70, 175], [50, 155]];
   function tegnOst() {
     let s = '', stopp = -1;
@@ -195,7 +201,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
     ost.innerHTML = s;
     const n = svekket.filter(Boolean).length;
     document.getElementById('ost-svar').innerHTML = stopp < 0
-      ? '<div class="status bad">Alle barrierene har sviktet samtidig, og faren slipper gjennom. Slik oppstår de fleste store ulykker: flere små svakheter på én gang.</div>'
+      ? '<div class="status bad">Alle barrierene har sviktet samtidig, og faren slipper gjennom. Slik oppstår mange store ulykker: flere svakheter på én gang.</div>'
       : `<div class="status ${n ? 'warn' : 'ok'}">Faren stoppes av barriere ${stopp + 1}. ${n ? `${n} barriere${n > 1 ? 'r er' : ' er'} svekket. Svekkelser skal rapporteres og rettes, selv om ingenting har skjedd.` : 'Alle barrierene er intakte.'}</div>`;
   }
   ok.addEventListener('change', e => { const c = e.target.closest('input'); if (c) { svekket[c.dataset.i] = c.checked; tegnOst(); } });

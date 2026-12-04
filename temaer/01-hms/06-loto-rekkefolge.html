@@ -94,7 +94,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 @media(prefers-reduced-motion:reduce){.pid .flow{animation:none}}
 </style>
 </head>
-<body data-status="utkast">
+<body>
 <main>
 
 <h1>Øv: Lås og merk i riktig rekkefølge</h1>
@@ -120,10 +120,10 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 <h2>Når jobben er ferdig: tilbakelevering</h2>
 <p>Når utstyret skal i drift igjen, kalles det <strong>tilbakelevering</strong>. Da gjør du dette:</p>
 <ol>
-  <li>Fjern verktøy, og sett utstyret sammen med vern.</li>
-  <li>Kontroller at blindinger er fjernet og tømmeventiler stengt.</li>
+  <li>Fjern verktøy, sett utstyret sammen og sett vernet på plass.</li>
+  <li>Kontroller at blindinger er fjernet.</li>
   <li>Hver person fjerner sin egen lås, aldri en annens.</li>
-  <li>Fyll utstyret, luft det og sjekk for lekkasje.</li>
+  <li>Steng tømmeventilene. Fyll utstyret, luft det og sjekk for lekkasje.</li>
   <li>Gi beskjed til kontrollrommet, og start opp etter prosedyren.</li>
   <li>Avslutt arbeidstillatelsen.</li>
 </ol>
@@ -134,18 +134,18 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
   <ul>
     <li>Fordi det står sist i prosedyren</li>
     <li data-riktig>Fordi en ventil kan lekke, eller du kan ha låst feil bryter</li>
-    <li>Fordi kontrollrommet må få tid til å stoppe pumpen</li>
+    <li>Fordi kontrollrommet må få tid til å stoppe pumpa</li>
   </ul>
-  <p class="forklaring">Du prøver å starte (pumpen skal ikke starte), setter bryteren tilbake til stopp og ser at trykkmåleren viser 0 bar. Først da vet du at all energi faktisk er borte.</p>
+  <p class="forklaring">Du prøver å starte (pumpa skal ikke starte), setter startbryteren tilbake til stopp og ser at trykkmåleren viser 0 bar. Først da vet du at all energi faktisk er borte.</p>
 </div>
 <div class="quiz">
-  <p>2. Hvorfor settes låsen på før pumpen trykkavlastes og tømmes?</p>
+  <p>2. Hvorfor settes låsen på før pumpa trykkavlastes og tømmes?</p>
   <ul>
-    <li data-riktig>Fordi ingen da kan åpne en ventil eller starte pumpen mens du tømmer den</li>
-    <li>Fordi låsen gjør at pumpen tømmes raskere</li>
+    <li data-riktig>Fordi ingen da kan åpne en ventil eller starte pumpa mens du tømmer den</li>
+    <li>Fordi låsen gjør at pumpa tømmes raskere</li>
     <li>Det spiller ingen rolle hvilken rekkefølge det skjer i</li>
   </ul>
-  <p class="forklaring">Tømmer du før utstyret er låst, kan noen åpne en ventil eller starte pumpen mens du står ved den.</p>
+  <p class="forklaring">Tømmer du før utstyret er låst, kan noen åpne en ventil eller starte pumpa mens du står ved den.</p>
 </div>
 <div class="quiz">
   <p>3. Jobben er ferdig. Hva er riktig når låsene skal fjernes?</p>
@@ -154,7 +154,7 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
     <li data-riktig>Hver person fjerner sin egen lås, etter at verktøy er fjernet og utstyret er satt sammen</li>
     <li>Kontrollrommet fjerner alle låsene før utstyret settes sammen</li>
   </ul>
-  <p class="forklaring">Ingen fjerner en annens lås. Låsene tas først bort når utstyret er satt sammen og blindinger er fjernet.</p>
+  <p class="forklaring">Ingen fjerner en annens lås. Låsene tas ikke bort før utstyret er satt sammen og blindinger er fjernet.</p>
 </div>
 
 <h2>Ordliste</h2>
@@ -177,11 +177,11 @@ details.mer summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:
 {
   /* LOTO */
   const STEG = ['Planlegg jobben, få arbeidstillatelse og informer kontrollrommet og de berørte',
-    'Start reservepumpen, og stopp pumpen på vanlig måte',
-    'Isoler energikildene: bryt strømmen på bryteren og steng ventilene inn og ut',
+    'Start reservepumpa, og stopp pumpa på vanlig måte',
+    'Isoler energikildene: bryt strømmen på bryteren for motoren og steng ventilene inn og ut',
     'Sett på personlig lås og merkelapp',
-    'Fjern restenergi (trykk og væske som er igjen): trykkavlast, tøm og spyl pumpen',
-    'Kontroller at utstyret er energifritt: prøv å starte (den skal ikke starte), sett bryteren tilbake til stopp, og se at trykket er 0 bar',
+    'Trykkavlast, tøm og spyl pumpa, slik at trykk og væske som er igjen, blir fjernet',
+    'Kontroller at utstyret er energifritt: prøv å starte (pumpa skal ikke starte), sett startbryteren tilbake til stopp, og se at trykket er 0 bar',
     'Utfør arbeidet'];
   let valgt = [];
   const pool = document.getElementById('loto-pool'), vl = document.getElementById('loto-valgt'), lsv = document.getElementById('loto-svar');

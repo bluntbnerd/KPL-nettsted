@@ -10,10 +10,10 @@
  */
 KPL.sti("01-hms", [
   { emne: "Grunnlaget for HMS-arbeid", beskrivelse: "Lover, ansvar, verneombud og internkontroll", ikon: "bilder/ikon-lov.svg", sider: [
-    { fil: "01-grunnlag.html", tittel: "Hva er HMS?", meny: "Hva er HMS?", status: "utkast" },
-    { fil: "01-ansvar.html", tittel: "Hvem har ansvaret?", meny: "Ansvar", status: "utkast" },
-    { fil: "01-hvem-har-ansvaret.html", tittel: "Øv: Hvem har ansvaret?", meny: "Hvem gjør hva?", status: "utkast" },
-    { fil: "01-internkontroll.html", tittel: "Internkontroll", meny: "Internkontroll", status: "utkast" }
+    { fil: "01-grunnlag.html", tittel: "Hva er HMS?", meny: "Hva er HMS?", status: "ferdig" },
+    { fil: "01-ansvar.html", tittel: "Hvem har ansvaret?", meny: "Ansvar", status: "ferdig" },
+    { fil: "01-hvem-har-ansvaret.html", tittel: "Øv: Hvem har ansvaret?", meny: "Hvem gjør hva?", status: "ferdig" },
+    { fil: "01-internkontroll.html", tittel: "Internkontroll", meny: "Internkontroll", status: "ferdig" }
   ]},
   { emne: "Kjemikaliesikkerhet", beskrivelse: "Faremerking, sikkerhetsdatablad og lagring", ikon: "bilder/ghs02.png", sider: [
     { fil: "02-kjemikalier.html", tittel: "Faremerking av kjemikalier", meny: "Faremerking", status: "ferdig" },
@@ -30,12 +30,12 @@ KPL.sti("01-hms", [
   { emne: "Personlig verneutstyr", beskrivelse: "Velg riktig vern – og riktig hanske", ikon: "bilder/pabud-verneutstyr.svg", sider: [
     { fil: "04-verneutstyr.html", tittel: "Personlig verneutstyr", meny: "Verneutstyr", status: "utkast" }
   ]},
-  { emne: "Sikkert arbeid på laboratoriet", beskrivelse: "Labregler, avtrekk, gassflasker og god laboratoriepraksis", ikon: "bilder/ikon-lab.svg", sider: [
-    { fil: "05-laboratoriet.html", tittel: "Grunnreglene på laben", meny: "Grunnreglene", status: "utkast" },
-    { fil: "05-finn-feilene.html", tittel: "Øv: Finn feilene på labbenken", meny: "Finn feilene", status: "utkast" },
-    { fil: "05-avtrekksskap.html", tittel: "Øv: Avtrekksskapet", meny: "Avtrekksskapet", status: "utkast" },
-    { fil: "05-glass-gass-varme.html", tittel: "Glass, gass, varme og biologiske farer", meny: "Glass, gass, varme", status: "utkast" },
-    { fil: "05-labsertifikat.html", tittel: "Labsertifikat: er du klar for første lab?", meny: "Labsertifikat", type: "sjekk", status: "utkast" }
+  { emne: "Sikkert arbeid på laboratoriet", beskrivelse: "Labregler, avtrekk, gassflasker og biologiske farer", ikon: "bilder/ikon-lab.svg", sider: [
+    { fil: "05-laboratoriet.html", tittel: "Grunnreglene på laben", meny: "Grunnreglene", status: "ferdig" },
+    { fil: "05-finn-feilene.html", tittel: "Øv: Finn feilene på labbenken", meny: "Finn feilene", status: "ferdig" },
+    { fil: "05-avtrekksskap.html", tittel: "Øv: Avtrekksskapet", meny: "Avtrekksskapet", status: "ferdig" },
+    { fil: "05-glass-gass-varme.html", tittel: "Glass, gass, varme og biologiske farer", meny: "Glass, gass, varme", status: "ferdig" },
+    { fil: "05-labsertifikat.html", tittel: "Labsertifikat: er du klar for første lab?", meny: "Labsertifikat", type: "sjekk", status: "ferdig" }
   ]},
   { emne: "Brann og eksplosjon", beskrivelse: "Branntrekanten, eksplosjonsgrenser og Ex-soner", ikon: "bilder/ikon-ex.svg", sider: [
     { fil: "06-prosessanlegg.html", tittel: "Brann og eksplosjon", meny: "Brann og eksplosjon", status: "ferdig" },
@@ -49,10 +49,10 @@ KPL.sti("01-hms", [
     { fil: "06-reaktor.html", tittel: "Øv: Reaktoren", meny: "Reaktoren", status: "ferdig" }
   ]},
   { emne: "Sikkert arbeid i anlegget", beskrivelse: "Lås og merk, lukkede rom, SJA og barrierer", ikon: "bilder/ikon-las.svg", sider: [
-    { fil: "06-loto.html", tittel: "Lås og merk og lukkede rom", meny: "Lås og merk", status: "utkast" },
-    { fil: "06-loto-rekkefolge.html", tittel: "Øv: Lås og merk i riktig rekkefølge", meny: "Rekkefølgen", status: "utkast" },
-    { fil: "06-sja.html", tittel: "SJA og arbeidstillatelse", meny: "SJA og AT", status: "utkast" },
-    { fil: "06-barrierer.html", tittel: "Øv: Sveitserostmodellen", meny: "Barrierer", status: "utkast" }
+    { fil: "06-loto.html", tittel: "Lås og merk og lukkede rom", meny: "Lås og merk", status: "ferdig" },
+    { fil: "06-loto-rekkefolge.html", tittel: "Øv: Lås og merk i riktig rekkefølge", meny: "Rekkefølgen", status: "ferdig" },
+    { fil: "06-sja.html", tittel: "SJA og arbeidstillatelse", meny: "SJA og AT", status: "ferdig" },
+    { fil: "06-barrierer.html", tittel: "Øv: Sveitserostmodellen", meny: "Barrierer", status: "ferdig" }
   ]},
   { emne: "Fysisk og psykososialt arbeidsmiljø", beskrivelse: "Støy, ergonomi, skiftarbeid og samarbeid", ikon: "bilder/ikon-horsel.svg", sider: [
     { fil: "07-arbeidsmiljo.html", tittel: "Støy og hørsel", meny: "Støy", status: "ferdig" },
@@ -61,10 +61,10 @@ KPL.sti("01-hms", [
     { fil: "07-psykososialt.html", tittel: "Psykososialt arbeidsmiljø", meny: "Psykososialt", status: "ferdig" }
   ]},
   { emne: "Ytre miljø og avfall", beskrivelse: "Utslipp, farlig avfall og grønn kjemi", ikon: "bilder/ghs09.png", sider: [
-    { fil: "08-ytre-miljo.html", tittel: "Utslipp og miljøprøver", meny: "Utslipp", status: "utkast" },
-    { fil: "08-farlig-avfall.html", tittel: "Farlig avfall", meny: "Farlig avfall", status: "utkast" },
-    { fil: "08-sorter-avfallet.html", tittel: "Øv: Sorter avfallet", meny: "Sorter avfallet", status: "utkast" },
-    { fil: "08-gronn-kjemi.html", tittel: "Grønn kjemi", meny: "Grønn kjemi", status: "utkast" }
+    { fil: "08-ytre-miljo.html", tittel: "Utslipp og miljøprøver", meny: "Utslipp", status: "ferdig" },
+    { fil: "08-farlig-avfall.html", tittel: "Farlig avfall", meny: "Farlig avfall", status: "ferdig" },
+    { fil: "08-sorter-avfallet.html", tittel: "Øv: Sorter avfallet", meny: "Sorter avfallet", status: "ferdig" },
+    { fil: "08-gronn-kjemi.html", tittel: "Grønn kjemi", meny: "Grønn kjemi", status: "ferdig" }
   ]},
   { emne: "Beredskap og avvikshåndtering", beskrivelse: "Nødprosedyrer, førstehjelp og læring av hendelser", ikon: "bilder/ikon-forstehjelp.svg", sider: [
     { fil: "09-beredskap.html", tittel: "Beredskap og avvikshåndtering", meny: "Beredskap", status: "ferdig" }
