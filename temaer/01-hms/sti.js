@@ -22,13 +22,13 @@ KPL.sti("01-hms", [
     { fil: "02-lagring.html", tittel: "Øv: Lagring av kjemikalier", meny: "Lagring", status: "ferdig" }
   ]},
   { emne: "Risikovurdering", beskrivelse: "Risikomatrise, tiltakshierarkiet og skjemaet for skolelaben", ikon: "bilder/ikon-risiko.svg", sider: [
-    { fil: "03-risiko.html", tittel: "Fare og risiko", meny: "Fare og risiko", status: "utkast" },
-    { fil: "03-risikomatrise.html", tittel: "Øv: Risikomatrisen", meny: "Risikomatrisen", status: "utkast" },
-    { fil: "03-tiltakshierarkiet.html", tittel: "Øv: Tiltakshierarkiet", meny: "Tiltakshierarkiet", status: "utkast" },
-    { fil: "03-risikovurdering-lab.html", tittel: "Risikovurdering på skolelaben", meny: "På skolelaben", status: "utkast" }
+    { fil: "03-risiko.html", tittel: "Fare og risiko", meny: "Fare og risiko", status: "ferdig" },
+    { fil: "03-risikomatrise.html", tittel: "Øv: Risikomatrisen", meny: "Risikomatrisen", status: "ferdig" },
+    { fil: "03-tiltakshierarkiet.html", tittel: "Øv: Tiltakshierarkiet", meny: "Tiltakshierarkiet", status: "ferdig" },
+    { fil: "03-risikovurdering-lab.html", tittel: "Risikovurdering på skolelaben", meny: "På skolelaben", status: "ferdig" }
   ]},
   { emne: "Personlig verneutstyr", beskrivelse: "Velg riktig vern – og riktig hanske", ikon: "bilder/pabud-verneutstyr.svg", sider: [
-    { fil: "04-verneutstyr.html", tittel: "Personlig verneutstyr", meny: "Verneutstyr", status: "utkast" }
+    { fil: "04-verneutstyr.html", tittel: "Personlig verneutstyr", meny: "Verneutstyr", status: "ferdig" }
   ]},
   { emne: "Sikkert arbeid på laboratoriet", beskrivelse: "Labregler, avtrekk, gassflasker og biologiske farer", ikon: "bilder/ikon-lab.svg", sider: [
     { fil: "05-laboratoriet.html", tittel: "Grunnreglene på laben", meny: "Grunnreglene", status: "ferdig" },

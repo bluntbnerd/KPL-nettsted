@@ -68,6 +68,7 @@ KPL.sti("02-kjemi-og-beregninger", [
       { fil: "aluminium-elektrolyse.html", tittel: "Øv: aluminiumsverk (simulering)", meny: "Aluminiumsverk", type: "simulering", status: "utkast" },
       { fil: "smelteverk-mangan.html", tittel: "Smelteverk: karbon gir elektronene, strømmen gir varme", meny: "Smelteverk", type: "fagstoff", status: "utkast", fordypning: true },
       { fil: "korrosjon.html", tittel: "Korrosjon", type: "fagstoff", status: "utkast" },
+      { fil: "korrosjon-vannlinja.html", tittel: "Rust ved vannlinja og der oksygenet mangler", meny: "Rust ved vannlinja", type: "fagstoff", status: "utkast", fordypning: true },
       { fil: "hva-kan-du-na-2d.html", tittel: "Hva kan du nå?", type: "sjekk", status: "utkast" }
     ]
   },
