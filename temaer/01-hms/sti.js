@@ -54,6 +54,10 @@ KPL.sti("01-hms", [
     { fil: "06-sja.html", tittel: "SJA og arbeidstillatelse", meny: "SJA og AT", status: "ferdig" },
     { fil: "06-barrierer.html", tittel: "Øv: Sveitserostmodellen", meny: "Barrierer", status: "ferdig" }
   ]},
+  { emne: "Sikkert arbeid i pumperommet", beskrivelse: "Nødstopp, sikkerhetsbryter, IDKEY og maskinsikring", ikon: "bilder/ikon-pumperom.svg", sider: [
+    { fil: "06-pumperom.html", tittel: "Grunnreglene i pumperommet", meny: "Grunnreglene", status: "ferdig" },
+    { fil: "06-pumperomsertifikat.html", tittel: "Pumperomsertifikat: er du klar for pumperommet?", meny: "Pumperomsertifikat", type: "sjekk", status: "ferdig" }
+  ]},
   { emne: "Fysisk og psykososialt arbeidsmiljø", beskrivelse: "Støy, ergonomi, skiftarbeid og samarbeid", ikon: "bilder/ikon-horsel.svg", sider: [
     { fil: "07-arbeidsmiljo.html", tittel: "Støy og hørsel", meny: "Støy", status: "ferdig" },
     { fil: "07-stoykalkulator.html", tittel: "Øv: Støykalkulatoren", meny: "Støykalkulatoren", status: "ferdig" },
