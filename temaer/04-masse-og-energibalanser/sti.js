@@ -13,6 +13,7 @@
 KPL.sti("04-masse-og-energibalanser", [
   {
     emne: "Fysiske grunnbegreper",
+    vurdering: "skriftlig prøve",
     sider: [
       { fil: "storrelser-og-enheter.html", tittel: "Størrelser og enheter", meny: "Enheter", type: "fagstoff", status: "ferdig" },
       { fil: "masse-volum-tetthet.html", tittel: "Masse, volum og tetthet", meny: "Tetthet", type: "fagstoff", status: "ferdig" },
@@ -27,6 +28,7 @@ KPL.sti("04-masse-og-energibalanser", [
   },
   {
     emne: "Grunnleggende elektro",
+    vurdering: "praktisk prøve ved koblingsbrettet",
     sider: [
       { fil: "strom-spenning-resistans.html", tittel: "Strøm, spenning og resistans", meny: "Ohms lov", type: "fagstoff", status: "ferdig" },
       { fil: "elektrisk-effekt.html", tittel: "Elektrisk effekt og energi", meny: "Elektrisk effekt", type: "fagstoff", status: "ferdig" },
@@ -40,6 +42,7 @@ KPL.sti("04-masse-og-energibalanser", [
   },
   {
     emne: "Massebalanser i prosessanlegg",
+    vurdering: "regneinnlevering i timen",
     sider: [
       { fil: "massebalanse-i-anlegg.html", tittel: "Massebalanse i et anlegg", meny: "Massebalanse", type: "fagstoff", status: "ferdig" },
       { fil: "separasjon.html", tittel: "Separasjon", type: "fagstoff", status: "ferdig" },
@@ -48,6 +51,7 @@ KPL.sti("04-masse-og-energibalanser", [
   },
   {
     emne: "Fluidmekanikk",
+    vurdering: "labrapport fra trykktap-forsøket",
     sider: [
       { fil: "trykk-i-vaesker.html", tittel: "Trykk i væsker", type: "fagstoff", status: "ferdig" },
       { fil: "stromning.html", tittel: "Strømning i rør", meny: "Strømning", type: "fagstoff", status: "ferdig" },
@@ -57,6 +61,7 @@ KPL.sti("04-masse-og-energibalanser", [
   },
   {
     emne: "Termodynamikk",
+    vurdering: "fagsamtale i grupper",
     sider: [
       { fil: "varme-og-energi.html", tittel: "Varme og energi i prosesser", meny: "Varme i prosesser", type: "fagstoff", status: "ferdig" },
       { fil: "gasser.html", tittel: "Gasser: trykk, volum og temperatur", meny: "Gasser", type: "fagstoff", status: "ferdig" },
@@ -65,6 +70,7 @@ KPL.sti("04-masse-og-energibalanser", [
   },
   {
     emne: "Energi i prosessindustrien",
+    vurdering: "avsluttende case med presentasjon",
     sider: [
       { fil: "varmeveksler.html", tittel: "Energibalanse i en varmeveksler", meny: "Varmeveksler", type: "fagstoff", status: "ferdig" },
       { fil: "varmetap.html", tittel: "Varmetap og virkningsgrad", meny: "Varmetap", type: "fagstoff", status: "ferdig" },
